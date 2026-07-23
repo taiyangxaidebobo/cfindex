@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>乘风代付助手</title>
+    <meta name="description" content="乘风代付助手  是一款自动化支付订单抢单工具。">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0b0c10;
+            --surface-color: rgba(31, 40, 51, 0.6);
+            --primary-color: #45f3ff;
+            --secondary-color: #ff2a7a;
+            --text-main: #ffffff;
+            --text-muted: #c5c6c7;
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            min-height: 100vh;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 15% 50%, rgba(69, 243, 255, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 85% 30%, rgba(255, 42, 122, 0.15) 0%, transparent 50%);
+            background-attachment: fixed;
+        }
+
+        /* 导航栏 */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 5%;
+            background: rgba(11, 12, 16, 0.8);
+            backdrop-filter: blur(12px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 2px;
+        }
+
+        /* Hero 区域 */
+        .hero {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            padding: 6rem 2rem 3rem;
+            position: relative;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+            animation: slideUp 0.8s ease-out;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            max-width: 650px;
+            margin-bottom: 3rem;
+            line-height: 1.6;
+            animation: slideUp 1s ease-out;
+        }
+
+        /* 核心优势区域 */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            padding: 2rem 10% 4rem;
+        }
+
+        .feature-card {
+            background: var(--surface-color);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 2rem;
+            backdrop-filter: blur(16px);
+            box-shadow: var(--glass-shadow);
+            transition: transform 0.3s ease, border-color 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .feature-card p {
+            color: var(--text-muted);
+            line-height: 1.5;
+            font-size: 0.95rem;
+        }
+
+        /* 下载专区 */
+        .download-section {
+            padding: 4rem 10%;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.02);
+            border-top: 1px solid var(--glass-border);
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .download-section h2 {
+            font-size: 2.2rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .download-section p {
+            color: var(--text-muted);
+            margin-bottom: 3rem;
+        }
+
+        .download-links {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            align-items: center;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .download-item {
+            width: 100%;
+            background: rgba(31, 40, 51, 0.8);
+            border: 1px solid var(--primary-color);
+            border-radius: 15px;
+            padding: 1.5rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .download-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(69, 243, 255, 0.2);
+        }
+
+        .download-info {
+            text-align: left;
+        }
+
+        .download-info h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .download-info span {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 2rem;
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--bg-color);
+            background: var(--primary-color);
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 15px rgba(69, 243, 255, 0.4);
+        }
+
+        .btn:hover {
+            box-shadow: 0 0 30px rgba(69, 243, 255, 0.7);
+        }
+        
+        .btn-alt {
+            background: transparent;
+            color: var(--text-main);
+            border: 1px solid var(--glass-border);
+            box-shadow: none;
+        }
+        
+        .btn-alt:hover {
+            border-color: var(--text-main);
+            box-shadow: none;
+        }
+
+        /* 动画 */
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: var(--text-muted);
+        }
+    </section>
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">乘风</div>
+        <div>
+            <!-- 右上角的快捷下载按钮，方便直接跳转到下载区 -->
+            <a href="#download" class="btn" style="padding: 0.5rem 1.5rem; font-size: 0.9rem;">获取软件</a>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <h1>自动抢单管家</h1>
+        <p>快速上手，无需繁琐配置。自带安全运行环境，多账号隔离防封，自动为您全天候稳定抢单。</p>
+        <div style="margin-top: 1rem;">
+            <a href="#download" class="btn" style="padding: 1rem 3rem; font-size: 1.1rem;">立即前往下载</a>
+        </div>
+    </section>
+
+    <!-- 简化版的特性介绍 -->
+    <section class="features">
+        <div class="feature-card">
+            <div class="feature-icon">⚡</div>
+            <h3>快速上手</h3>
+            <p>安装简单，一键开启自动抢单</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">🧩</div>
+            <h3>安全多开</h3>
+            <p>账号独立隔离，彻底杜绝关联</p>
+        </div>
+    </section>
+
+    <!-- 核心下载专区：便于开发者随时修改链接 -->
+    <section id="download" class="download-section">
+        <h2>客户端下载</h2>
+        <p>请选择适合您的下载节点，下载后直接安装即可使用。</p>
+        
+        <div class="download-links">
+            
+            <!-- 【修改此处的 href 即可更新主下载链接】 -->
+            <div class="download-item">
+                <div class="download-info">
+                    <h3>最新版安装包</h3>
+                    <span>推荐使用，包含最新防屏蔽规则</span>
+                </div>
+                <a href="https://example.com/download/chengfeng_latest.exe" class="btn" target="_blank">点击下载</a>
+            </div>
+
+         
+
+        </div>
+    </section>
+
+
+    <script>
+        // 简单的平滑滚动
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
