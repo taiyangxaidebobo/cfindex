@@ -3,293 +3,402 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>乘风代付助手</title>
-    <meta name="description" content="乘风代付助手  是一款自动化支付订单抢单工具。">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <title>迅捷 - 智能代付抢单助手</title>
+    <meta name="description" content="迅捷是一款自动化订单处理与抢单辅助工具。支持多槽位账号管理、自定义价格筛选与傻瓜式一键操作。">
+    
+    <!-- Favicon -->
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
+    <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+    
     <style>
         :root {
-            --bg-color: #0b0c10;
-            --surface-color: rgba(31, 40, 51, 0.6);
-            --primary-color: #45f3ff;
-            --secondary-color: #ff2a7a;
+            --bg-dark: #0b0f19;
+            --bg-card: rgba(21, 29, 46, 0.7);
+            --bg-card-hover: rgba(30, 42, 66, 0.9);
+            --border-color: rgba(255, 255, 255, 0.1);
+            
+            --primary: #00f2fe;
+            --primary-glow: rgba(0, 242, 254, 0.35);
+            --secondary: #4facfe;
+            
             --text-main: #ffffff;
-            --text-muted: #c5c6c7;
-            --glass-border: rgba(255, 255, 255, 0.1);
-            --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+            --text-sub: #a0aec0;
+            --text-muted: #64748b;
+            
+            --radius-lg: 16px;
+            --radius-md: 12px;
+            --radius-sm: 8px;
         }
 
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            font-family: 'Noto Sans SC', system-ui, -apple-system, sans-serif;
+            scroll-behavior: smooth;
         }
 
         body {
-            background-color: var(--bg-color);
+            background-color: var(--bg-dark);
             color: var(--text-main);
             min-height: 100vh;
-            overflow-x: hidden;
+            line-height: 1.6;
             background-image: 
-                radial-gradient(circle at 15% 50%, rgba(69, 243, 255, 0.15) 0%, transparent 50%),
-                radial-gradient(circle at 85% 30%, rgba(255, 42, 122, 0.15) 0%, transparent 50%);
+                radial-gradient(circle at 20% 15%, rgba(0, 242, 254, 0.1) 0%, transparent 40%),
+                radial-gradient(circle at 80% 85%, rgba(79, 172, 254, 0.1) 0%, transparent 40%);
             background-attachment: fixed;
         }
 
-        /* 导航栏 */
-        nav {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 1.5rem 5%;
-            background: rgba(11, 12, 16, 0.8);
-            backdrop-filter: blur(12px);
+        /* 顶部导航 */
+        header {
             position: sticky;
             top: 0;
             z-index: 100;
-            border-bottom: 1px solid var(--glass-border);
+            background: rgba(11, 15, 25, 0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-color);
         }
 
-        .logo {
-            font-size: 1.8rem;
-            font-weight: 800;
-            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            letter-spacing: 2px;
-        }
-
-        /* Hero 区域 */
-        .hero {
+        .nav-inner {
+            max-width: 1100px;
+            margin: 0 auto;
             display: flex;
-            flex-direction: column;
+            justify-content: space-between;
             align-items: center;
+            padding: 1rem 1.5rem;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .logo-area img {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+        }
+
+        .logo-name {
+            font-size: 1.4rem;
+            font-weight: 900;
+            color: #fff;
+            letter-spacing: 1px;
+        }
+
+        .tag-v {
+            font-size: 0.75rem;
+            background: rgba(0, 242, 254, 0.15);
+            color: var(--primary);
+            padding: 2px 8px;
+            border-radius: 12px;
+            border: 1px solid rgba(0, 242, 254, 0.3);
+            font-weight: 700;
+        }
+
+        .nav-btn {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: #0b0f19;
+            font-weight: 700;
+            padding: 0.6rem 1.4rem;
+            border-radius: 30px;
+            text-decoration: none;
+            font-size: 0.95rem;
+            box-shadow: 0 4px 15px var(--primary-glow);
+            transition: all 0.3s ease;
+        }
+
+        .nav-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 242, 254, 0.5);
+        }
+
+        /* 主视口大banner */
+        .hero {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 4rem 1.5rem 2rem;
             text-align: center;
-            padding: 6rem 2rem 3rem;
-            position: relative;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(0, 242, 254, 0.1);
+            border: 1px solid rgba(0, 242, 254, 0.25);
+            color: var(--primary);
+            padding: 6px 18px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
         }
 
         .hero h1 {
-            font-size: 4rem;
-            line-height: 1.2;
-            margin-bottom: 1.5rem;
-            animation: slideUp 0.8s ease-out;
+            font-size: 3rem;
+            font-weight: 900;
+            margin-bottom: 1.2rem;
+            line-height: 1.25;
+        }
+
+        .hero h1 span {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
         }
 
         .hero p {
-            font-size: 1.2rem;
-            color: var(--text-muted);
-            max-width: 650px;
-            margin-bottom: 3rem;
-            line-height: 1.6;
-            animation: slideUp 1s ease-out;
+            font-size: 1.15rem;
+            color: var(--text-sub);
+            max-width: 680px;
+            margin: 0 auto 2.5rem;
         }
 
-        /* 核心优势区域 */
+        .cta-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: #0b0f19;
+            font-size: 1.1rem;
+            font-weight: 800;
+            padding: 0.9rem 2.5rem;
+            border-radius: 40px;
+            text-decoration: none;
+            box-shadow: 0 6px 25px var(--primary-glow);
+            transition: all 0.3s ease;
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 35px rgba(0, 242, 254, 0.6);
+        }
+
+        /* 4大真实功能 */
         .features {
+            max-width: 1100px;
+            margin: 3rem auto;
+            padding: 0 1.5rem;
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 2rem;
-            padding: 2rem 10% 4rem;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.5rem;
         }
 
-        .feature-card {
-            background: var(--surface-color);
-            border: 1px solid var(--glass-border);
-            border-radius: 20px;
-            padding: 2rem;
-            backdrop-filter: blur(16px);
-            box-shadow: var(--glass-shadow);
-            transition: transform 0.3s ease, border-color 0.3s ease;
-            position: relative;
-            overflow: hidden;
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 2rem 1.5rem;
             text-align: center;
+            transition: all 0.3s ease;
         }
 
-        .feature-icon {
+        .card:hover {
+            background: var(--bg-card-hover);
+            border-color: var(--primary);
+            transform: translateY(-4px);
+        }
+
+        .icon {
             font-size: 2.5rem;
             margin-bottom: 1rem;
         }
 
-        .feature-card h3 {
-            font-size: 1.3rem;
+        .card h3 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 0.6rem;
+        }
+
+        .card p {
+            font-size: 0.92rem;
+            color: var(--text-sub);
+        }
+
+        /* 下载板块 */
+        .download-box {
+            max-width: 800px;
+            margin: 4rem auto;
+            padding: 3rem 2rem;
+            background: rgba(21, 29, 46, 0.8);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            text-align: center;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .download-box h2 {
+            font-size: 2rem;
+            font-weight: 800;
             margin-bottom: 0.8rem;
         }
 
-        .feature-card p {
-            color: var(--text-muted);
-            line-height: 1.5;
-            font-size: 0.95rem;
-        }
-
-        /* 下载专区 */
-        .download-section {
-            padding: 4rem 10%;
-            text-align: center;
-            background: rgba(255, 255, 255, 0.02);
-            border-top: 1px solid var(--glass-border);
-            border-bottom: 1px solid var(--glass-border);
-        }
-
-        .download-section h2 {
-            font-size: 2.2rem;
-            margin-bottom: 1.5rem;
-        }
-        
-        .download-section p {
-            color: var(--text-muted);
-            margin-bottom: 3rem;
-        }
-
-        .download-links {
-            display: flex;
-            flex-direction: column;
-            gap: 1.5rem;
-            align-items: center;
-            max-width: 500px;
-            margin: 0 auto;
+        .download-box p {
+            color: var(--text-sub);
+            margin-bottom: 2rem;
         }
 
         .download-item {
-            width: 100%;
-            background: rgba(31, 40, 51, 0.8);
-            border: 1px solid var(--primary-color);
-            border-radius: 15px;
-            padding: 1.5rem 2rem;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius-md);
+            padding: 1.5rem;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            max-width: 550px;
+            margin: 0 auto 1.5rem;
         }
 
-        .download-item:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 8px 25px rgba(69, 243, 255, 0.2);
-        }
-
-        .download-info {
+        .dl-info {
             text-align: left;
         }
 
-        .download-info h3 {
-            font-size: 1.2rem;
-            margin-bottom: 0.3rem;
+        .dl-info h4 {
+            font-size: 1.1rem;
+            font-weight: 700;
         }
 
-        .download-info span {
+        .dl-info span {
             font-size: 0.85rem;
-            color: var(--text-muted);
+            color: var(--text-sub);
         }
 
-        .btn {
-            display: inline-block;
-            padding: 0.8rem 2rem;
-            font-size: 1rem;
-            font-weight: 600;
-            color: var(--bg-color);
-            background: var(--primary-color);
-            border: none;
-            border-radius: 50px;
-            cursor: pointer;
-            text-decoration: none;
-            transition: all 0.3s ease;
-            box-shadow: 0 0 15px rgba(69, 243, 255, 0.4);
+        /* 常见问题 */
+        .faq {
+            max-width: 800px;
+            margin: 4rem auto;
+            padding: 0 1.5rem;
         }
 
-        .btn:hover {
-            box-shadow: 0 0 30px rgba(69, 243, 255, 0.7);
-        }
-        
-        .btn-alt {
-            background: transparent;
-            color: var(--text-main);
-            border: 1px solid var(--glass-border);
-            box-shadow: none;
-        }
-        
-        .btn-alt:hover {
-            border-color: var(--text-main);
-            box-shadow: none;
+        .faq h2 {
+            text-align: center;
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin-bottom: 2rem;
         }
 
-        /* 动画 */
-        @keyframes slideUp {
-            from { opacity: 0; transform: translateY(30px); }
-            to { opacity: 1; transform: translateY(0); }
+        .faq-item {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 1.2rem 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .faq-item h4 {
+            font-size: 1.05rem;
+            font-weight: 700;
+            margin-bottom: 0.4rem;
+            color: var(--primary);
+        }
+
+        .faq-item p {
+            font-size: 0.95rem;
+            color: var(--text-sub);
         }
 
         footer {
             text-align: center;
-            padding: 2rem;
+            padding: 2.5rem 1.5rem;
+            border-top: 1px solid var(--border-color);
             color: var(--text-muted);
+            font-size: 0.85rem;
+            margin-top: 4rem;
         }
-    </section>
+
+        @media (max-width: 600px) {
+            .hero h1 { font-size: 2.2rem; }
+            .download-item { flex-direction: column; gap: 1rem; text-align: center; }
+            .dl-info { text-align: center; }
+        }
     </style>
 </head>
 <body>
 
-    <nav>
-        <div class="logo">乘风</div>
-        <div>
-            <!-- 右上角的快捷下载按钮，方便直接跳转到下载区 -->
-            <a href="#download" class="btn" style="padding: 0.5rem 1.5rem; font-size: 0.9rem;">获取软件</a>
+    <!-- 顶栏 -->
+    <header>
+        <div class="nav-inner">
+            <a href="#" class="logo-area">
+                <img src="logo.png" alt="迅捷Logo">
+                <span class="logo-name">迅捷</span>
+                <span class="tag-v">最新版</span>
+            </a>
+            <a href="#download" class="nav-btn">获取软件</a>
         </div>
-    </nav>
+    </header>
 
+    <!-- 核心介绍 Header -->
     <section class="hero">
-        <h1>自动抢单管家</h1>
-        <p>快速上手，无需繁琐配置。自带安全运行环境，多账号隔离防封，自动为您全天候稳定抢单。</p>
-        <div style="margin-top: 1rem;">
-            <a href="#download" class="btn" style="padding: 1rem 3rem; font-size: 1.1rem;">立即前往下载</a>
-        </div>
+        <div class="hero-badge">⚡ 快捷操作 · 多槽位管理 · 自动轮询</div>
+        <h1>迅捷 <span>代付抢单助手</span></h1>
+        <p>快速上手，无需繁琐配置。自带安全运行环境，多槽位独立登录，为您提供高效稳定的订单处理辅助。</p>
+        <a href="#download" class="cta-btn">
+            🚀 客户端下载 (Windows版)
+        </a>
     </section>
 
-    <!-- 简化版的特性介绍 -->
+    <!-- 4大完全真实的特点 -->
     <section class="features">
-        <div class="feature-card">
-            <div class="feature-icon">⚡</div>
-            <h3>快速上手</h3>
-            <p>安装简单，一键开启自动抢单</p>
+        <div class="card">
+            <div class="icon">⚡</div>
+            <h3>快捷轮询</h3>
+            <p>开启后自动轮询刷新，发现符合条件的订单快速提交锁定。</p>
         </div>
-        <div class="feature-card">
-            <div class="feature-icon">🧩</div>
-            <h3>安全多开</h3>
-            <p>账号独立隔离，彻底杜绝关联</p>
+        <div class="card">
+            <div class="icon">👥</div>
+            <h3>多槽位管理</h3>
+            <p>提供最多 5 个独立窗口槽位，方便同时切换和管理不同账号。</p>
+        </div>
+        <div class="card">
+            <div class="icon">🎯</div>
+            <h3>价格条件筛选</h3>
+            <p>支持自定义设置最低/最高价格区间，精准过滤目标订单。</p>
+        </div>
+        <div class="card">
+            <div class="icon">🧩</div>
+            <h3>直观易上手</h3>
+            <p>界面清爽简洁，简单配置参数后即可一键开启使用。</p>
         </div>
     </section>
 
-    <!-- 核心下载专区：便于开发者随时修改链接 -->
-    <section id="download" class="download-section">
+    <!-- 下载专区 -->
+    <section id="download" class="download-box">
         <h2>客户端下载</h2>
-        <p>请选择适合您的下载节点，下载后直接安装即可使用。</p>
-        
-        <div class="download-links">
-            
-            <!-- 【修改此处的 href 即可更新主下载链接】 -->
-            <div class="download-item">
-                <div class="download-info">
-                    <h3>最新版安装包</h3>
-                    <span>推荐使用，包含最新防屏蔽规则</span>
-                </div>
-                <a href="https://github.com/wandan88/wangdan/releases/download/3/cf-3.0.1-setup.exe" class="btn" target="_blank">点击下载</a>
+        <p>适用于 Windows 10 及 Windows 11 电脑，下载后直接安装使用。</p>
+
+        <div class="download-item">
+            <div class="dl-info">
+                <h4>迅捷 客户端安装包</h4>
+                <span>最新稳定版，下载直接安装</span>
             </div>
-
-         
-
+            <a href="https://github.com/wandan88/wangdan/releases/download/3/cf-3.0.1-setup.exe" class="nav-btn" target="_blank">点击下载</a>
         </div>
     </section>
 
+    <!-- 常见问题 -->
+    <section class="faq">
+        <h2>常见问题</h2>
+        <div class="faq-item">
+            <h4>问：多槽位是什么意思？</h4>
+            <p>答：软件提供 5 个独立的标签槽位，每个槽位各自独立保存登录信息，方便在单个软件中切换管理不同账号。</p>
+        </div>
+        <div class="faq-item">
+            <h4>问：如何设置抢单筛选？</h4>
+            <p>答：在软件面板中可以直接设置金额条件与刷新间隔，保存设置后点击开启即可按照设定好的条件轮询。</p>
+        </div>
+    </section>
 
-    <script>
-        // 简单的平滑滚动
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                document.querySelector(this.getAttribute('href')).scrollIntoView({
-                    behavior: 'smooth'
-                });
-            });
-        });
-    </script>
+    <!-- 页脚 -->
+    <footer>
+        <p>© 2026 迅捷 项目组 | 自动化订单处理辅助工具</p>
+    </footer>
+
 </body>
 </html>
