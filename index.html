@@ -270,6 +270,44 @@
             color: var(--text-sub);
         }
 
+        /* 历史版本下载 */
+        .history-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 1.2rem;
+        }
+
+        .history-grid .download-item {
+            max-width: none;
+            margin: 0;
+            flex-direction: column;
+            align-items: stretch;
+            gap: 1rem;
+            text-align: center;
+        }
+
+        .history-grid .dl-info {
+            text-align: center;
+        }
+
+        .history-grid .nav-btn {
+            display: block;
+            text-align: center;
+        }
+
+        .btn-empty {
+            background: transparent;
+            border: 1px dashed rgba(255, 255, 255, 0.25);
+            color: var(--text-muted);
+            box-shadow: none;
+            cursor: default;
+        }
+
+        .btn-empty:hover {
+            transform: none;
+            box-shadow: none;
+        }
+
         /* 常见问题 */
         .faq {
             max-width: 800px;
@@ -317,6 +355,7 @@
             .hero h1 { font-size: 2.2rem; }
             .download-item { flex-direction: column; gap: 1rem; text-align: center; }
             .dl-info { text-align: center; }
+            .history-grid { grid-template-columns: 1fr; }
         }
     </style>
 </head>
@@ -375,10 +414,36 @@
 
         <div class="download-item">
             <div class="dl-info">
-                <h4>迅捷 客户端安装包</h4>
+                <h4>迅捷 3.0.4</h4>
                 <span>最新稳定版，下载直接安装</span>
             </div>
-            <a href="https://github.com/wandan88/wangdan/releases/download/3/xunjie-3.0.3-setup.exe" class="nav-btn" target="_blank">点击下载</a>
+            <a href="https://github.com/wandan88/wangdan/releases/download/3/xunjie-3.0.4-setup.exe" class="nav-btn" target="_blank">点击下载</a>
+        </div>
+    </section>
+
+    <!-- 历史版本下载 -->
+    <section id="history" class="download-box">
+        <h2>历史版本下载</h2>
+        <p>旧版本安装包，仅在需要回退版本时使用。</p>
+
+        <div class="history-grid">
+            <!-- 空位 1：填入历史版本信息与下载链接 -->
+            <div class="download-item">
+                <div class="dl-info">
+                    <h4>迅捷 3.0.3</h4>
+                    
+                </div>
+                <a href="https://github.com/wandan88/wangdan/releases/download/3/xunjie-3.0.3-setup.exe" class="nav-btn btn-empty" aria-disabled="true">点击下载</a>
+            </div>
+
+            <!-- 空位 2：填入历史版本信息与下载链接 -->
+            <div class="download-item">
+                <div class="dl-info">
+                    <h4>迅捷 3.0.2</h4>
+                
+                </div>
+                <a href="https://github.com/wandan88/wangdan/releases/download/3/xunjie-3.0.2-setup.exe" class="nav-btn btn-empty" aria-disabled="true">点击下载</a>
+            </div>
         </div>
     </section>
 
