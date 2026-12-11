@@ -6,7 +6,7 @@
     <meta name="color-scheme" content="light">
     <meta name="theme-color" content="#f4f1e8">
     <title>迅捷 XunJie — 多槽位代付抢单工作台</title>
-    <meta name="description" content="迅捷是一款面向 Windows 的订单处理辅助工具，支持最多 5 个独立分身、金额条件筛选、自动轮询与双浏览器模式。">
+    <meta name="description" content="迅捷是一款面向 Windows 的订单处理辅助工具，支持最多 5 个独立分身、网站识别、细粒度抢单规则、运行日志、双浏览器模式与安卓多设备投屏。">
     <link rel="canonical" href="https://cfindex.omen66omen66.workers.dev/">
     <link rel="icon" href="favicon.ico" type="image/x-icon">
     <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
@@ -1067,6 +1067,19 @@
             color: var(--surface);
         }
 
+        .feature-card--android {
+            grid-column: span 7;
+            background: #e8e4d9;
+        }
+
+        .feature-card--log {
+            grid-column: span 5;
+            background:
+                radial-gradient(circle at 100% 0%, rgba(50, 230, 191, 0.14), transparent 17rem),
+                var(--ink);
+            color: var(--surface);
+        }
+
         .feature-card--sync {
             display: grid;
             min-height: 330px;
@@ -1100,12 +1113,14 @@
         }
 
         .feature-card--filter .feature-index,
-        .feature-card--network .feature-index {
+        .feature-card--network .feature-index,
+        .feature-card--log .feature-index {
             color: #91a39c;
         }
 
         .feature-card--filter .feature-index::before,
-        .feature-card--network .feature-index::before {
+        .feature-card--network .feature-index::before,
+        .feature-card--log .feature-index::before {
             background: var(--mint);
         }
 
@@ -1127,7 +1142,8 @@
         }
 
         .feature-card--filter > p,
-        .feature-card--network > p {
+        .feature-card--network > p,
+        .feature-card--log > p {
             color: #a9b6b1;
         }
 
@@ -1340,6 +1356,32 @@
             color: var(--mint);
         }
 
+        .filter-switches {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 12px;
+            padding-top: 11px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .filter-switches span {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            color: #aebbb6;
+            font-size: 8px;
+            font-weight: 800;
+        }
+
+        .filter-switches span::before {
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: var(--mint);
+            content: "";
+        }
+
         .browser-switch {
             position: absolute;
             right: 0;
@@ -1495,6 +1537,173 @@
             color: #08715f;
             font-size: 8px;
             font-weight: 900;
+        }
+
+        .android-board {
+            display: grid;
+            gap: 8px;
+            margin-top: auto;
+        }
+
+        .android-device {
+            display: grid;
+            grid-template-columns: 38px minmax(0, 1fr) auto;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            border: 1px solid rgba(13, 23, 21, 0.1);
+            border-radius: 13px;
+            background: rgba(255, 253, 247, 0.78);
+        }
+
+        .android-device-icon {
+            display: grid;
+            width: 38px;
+            height: 38px;
+            place-items: center;
+            border-radius: 11px;
+            background: rgba(50, 230, 191, 0.2);
+            color: #0a725f;
+        }
+
+        .android-device-icon svg {
+            width: 19px;
+            height: 19px;
+        }
+
+        .android-device-copy {
+            min-width: 0;
+        }
+
+        .android-device-copy strong {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            font-size: 12px;
+            font-weight: 900;
+        }
+
+        .device-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            color: #08715f;
+            font-size: 8px;
+            font-weight: 800;
+        }
+
+        .device-status::before {
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: #0fa786;
+            content: "";
+        }
+
+        .android-device-copy small {
+            display: block;
+            margin-top: 2px;
+            overflow: hidden;
+            color: #77827d;
+            font-size: 8px;
+            font-weight: 700;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .device-actions {
+            display: flex;
+            gap: 5px;
+        }
+
+        .device-action {
+            display: inline-flex;
+            min-height: 28px;
+            align-items: center;
+            justify-content: center;
+            padding: 0 9px;
+            border: 1px solid rgba(13, 23, 21, 0.12);
+            border-radius: 8px;
+            background: var(--surface);
+            color: #34413c;
+            font-size: 8px;
+            font-weight: 800;
+        }
+
+        .device-action--primary {
+            border-color: var(--ink);
+            background: var(--ink);
+            color: var(--surface);
+        }
+
+        .android-tip {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 12px;
+            border: 1px solid rgba(12, 139, 119, 0.16);
+            border-radius: 11px;
+            background: rgba(50, 230, 191, 0.09);
+            color: #53605b;
+            font-size: 8px;
+            font-weight: 700;
+        }
+
+        .android-tip svg {
+            width: 15px;
+            height: 15px;
+            flex: 0 0 auto;
+            color: var(--mint-deep);
+        }
+
+        .runtime-log {
+            display: flex;
+            min-height: 205px;
+            flex-direction: column;
+            margin-top: auto;
+            padding: 13px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 14px;
+            background: rgba(3, 10, 8, 0.72);
+            font-family: Consolas, "SFMono-Regular", monospace;
+        }
+
+        .runtime-log-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 11px;
+            padding-bottom: 9px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            color: #81918a;
+            font-family: "Segoe UI Variable", "Microsoft YaHei UI", sans-serif;
+            font-size: 8px;
+            font-weight: 800;
+        }
+
+        .runtime-log-head span:last-child {
+            color: var(--mint);
+        }
+
+        .log-line {
+            margin: 0 0 8px;
+            color: #9eada7;
+            font-size: 8px;
+            line-height: 1.55;
+        }
+
+        .log-line:last-child {
+            margin-bottom: 0;
+        }
+
+        .log-line time {
+            margin-right: 6px;
+            color: var(--mint);
+        }
+
+        .log-line strong {
+            color: #edf6f1;
+            font-weight: 700;
         }
 
         .workflow-panel {
@@ -2163,7 +2372,9 @@
             .feature-card--slots,
             .feature-card--filter,
             .feature-card--browser,
-            .feature-card--network {
+            .feature-card--network,
+            .feature-card--android,
+            .feature-card--log {
                 grid-column: span 6;
             }
 
@@ -2173,6 +2384,14 @@
 
             .feature-card--sync {
                 grid-column: span 12;
+            }
+
+            .feature-card--android .android-device {
+                grid-template-columns: 38px minmax(0, 1fr);
+            }
+
+            .feature-card--android .device-actions {
+                grid-column: 2;
             }
 
             .workflow-panel {
@@ -2437,6 +2656,8 @@
             .feature-card--filter,
             .feature-card--browser,
             .feature-card--network,
+            .feature-card--android,
+            .feature-card--log,
             .feature-card--sync {
                 grid-column: 1 / -1;
             }
@@ -2719,10 +2940,10 @@
                     <div class="hero-copy" data-reveal>
                         <div class="eyebrow">
                             <span class="eyebrow-dot"></span>
-                            WINDOWS CLIENT · V3.0.6
+                            WINDOWS CLIENT · 多站点 · 安卓投屏
                         </div>
                         <h1 id="hero-title">订单机会，<br><em>快一点</em>，<br><span>也更稳一点。</span></h1>
-                        <p>五个独立分身、金额条件与自动轮询，集中在一个清爽工作台里。少一点重复点击，多一点从容判断。</p>
+                        <p>五个独立分身、网站识别、抢单规则与安卓多设备投屏，集中在一个清爽工作台里。少一点重复操作，多一点从容判断。</p>
                         <div class="hero-actions">
                             <a class="button button--mint" href="#download">
                                 下载 Windows 客户端
@@ -2752,9 +2973,10 @@
                             </span>
                             <span>
                                 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                    <path d="m5 12 4 4L19 6"/>
+                                    <rect x="6" y="2.5" width="12" height="19" rx="2.5"/>
+                                    <path d="M10 18.5h4"/>
                                 </svg>
-                                安装即用
+                                安卓多设备投屏
                             </span>
                         </div>
                     </div>
@@ -2764,8 +2986,8 @@
                         <div class="app-window" aria-hidden="true">
                             <div class="app-titlebar">
                                 <span class="app-titlebar-logo">XJ</span>
-                                <span class="app-titlebar-title">迅捷 · 订单工作台</span>
-                                <span class="app-titlebar-status">运行中</span>
+                                <span class="app-titlebar-title">迅捷 · 多站点工作台</span>
+                                <span class="app-titlebar-status">投屏 开</span>
                                 <span class="window-dots"><i></i><i></i><i></i></span>
                             </div>
                             <div class="app-window-body">
@@ -2781,56 +3003,56 @@
                                 <div class="dashboard">
                                     <div class="dashboard-top">
                                         <div class="dashboard-site">
-                                            <small>当前站点</small>
-                                            <strong>代付订单 · 采集端</strong>
+                                            <small>最近使用</small>
+                                            <strong>已识别 3 个站点</strong>
                                         </div>
                                         <span class="run-pill">自动轮询</span>
                                     </div>
                                     <div class="dashboard-stats">
                                         <div class="mini-stat">
-                                            <small>本轮订单</small>
-                                            <strong>28</strong><em>条</em>
+                                            <small>分身槽位</small>
+                                            <strong>05</strong><em>个</em>
                                         </div>
                                         <div class="mini-stat">
-                                            <small>条件匹配</small>
-                                            <strong>06</strong><em>条</em>
+                                            <small>安卓设备</small>
+                                            <strong>02</strong><em>台</em>
                                         </div>
                                         <div class="mini-stat">
-                                            <small>金额区间</small>
-                                            <strong>100</strong><em>起</em>
+                                            <small>刷新间隔</small>
+                                            <strong>4.0</strong><em>秒</em>
                                         </div>
                                     </div>
                                     <div class="order-panel">
                                         <div class="order-panel-head">
-                                            <strong>符合条件的订单</strong>
-                                            <span>实时刷新</span>
+                                            <strong>最近使用的站点</strong>
+                                            <span>自动识别</span>
                                         </div>
                                         <div class="order-row">
-                                            <span class="pay-icon">银</span>
+                                            <span class="pay-icon">站</span>
                                             <span class="order-name">
-                                                <strong>银行卡代付订单</strong>
-                                                <small>符合金额与支付条件</small>
+                                                <strong>支付站点 A</strong>
+                                                <small>已识别 · 智能模式</small>
                                             </span>
-                                            <strong class="order-amount">¥1,280</strong>
-                                            <span class="order-state match">已匹配</span>
+                                            <strong class="order-amount">已保存</strong>
+                                            <span class="order-state match">进入</span>
                                         </div>
                                         <div class="order-row">
-                                            <span class="pay-icon alipay">支</span>
+                                            <span class="pay-icon alipay">站</span>
                                             <span class="order-name">
-                                                <strong>支付宝代付订单</strong>
-                                                <small>正在等待提交</small>
+                                                <strong>支付站点 B</strong>
+                                                <small>金额规则 · 4.0 秒刷新</small>
                                             </span>
-                                            <strong class="order-amount">¥860</strong>
-                                            <span class="order-state">待处理</span>
+                                            <strong class="order-amount">已保存</strong>
+                                            <span class="order-state">进入</span>
                                         </div>
                                         <div class="order-row">
-                                            <span class="pay-icon image">图</span>
+                                            <span class="pay-icon image">站</span>
                                             <span class="order-name">
-                                                <strong>支付宝图片订单</strong>
-                                                <small>已完成条件筛选</small>
+                                                <strong>支付站点 C</strong>
+                                                <small>本地浏览器 · 独立窗口</small>
                                             </span>
-                                            <strong class="order-amount">¥2,450</strong>
-                                            <span class="order-state match">已匹配</span>
+                                            <strong class="order-amount">已保存</strong>
+                                            <span class="order-state match">进入</span>
                                         </div>
                                     </div>
                                 </div>
@@ -2838,16 +3060,16 @@
                         </div>
                         <div class="preview-chip preview-chip--top">
                             <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <path d="M4 12a8 8 0 0 1 13.7-5.7L20 8M20 12a8 8 0 0 1-13.7 5.7L4 16"/>
-                                <path d="M20 4v4h-4M4 20v-4h4"/>
+                                <rect x="6" y="2.5" width="12" height="19" rx="2.5"/>
+                                <path d="M10 18.5h4"/>
                             </svg>
-                            自动轮询
+                            安卓多设备投屏
                         </div>
                         <div class="preview-chip preview-chip--bottom">
                             <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                 <path d="m5 12 4 4L19 6"/>
                             </svg>
-                            条件精准匹配
+                            站点自动识别
                         </div>
                     </div>
                 </div>
@@ -2868,8 +3090,8 @@
                         <span>网络通道<br>智能切换</span>
                     </div>
                     <div class="metric">
-                        <strong>1</strong>
-                        <span>套条件<br>统一管理</span>
+                        <strong>多台</strong>
+                        <span>安卓设备<br>并行管理</span>
                     </div>
                 </div>
             </div>
@@ -2881,7 +3103,7 @@
                     <div class="section-kicker">核心能力</div>
                     <h2 id="features-title">把重复操作，收进一个<em>工作台</em>。</h2>
                 </div>
-                <p>不是把功能堆在一起，而是把登录、筛选、轮询和切换整理成一条清晰的工作流。</p>
+                <p>从输入网站地址，到抢单规则、安卓投屏和运行日志，都收纳在同一套清晰的工作流里。</p>
             </div>
 
             <div class="feature-grid">
@@ -2908,19 +3130,19 @@
                 </article>
 
                 <article class="feature-card feature-card--filter" data-reveal>
-                    <div class="feature-index">02 / SMART FILTER</div>
-                    <h3>金额条件，先替你筛。</h3>
-                    <p>设置最低与最高金额，按支付条件过滤订单，只看真正符合要求的机会。</p>
+                    <div class="feature-index">02 / SMART GRAB RULES</div>
+                    <h3>抢单规则，一次设清楚。</h3>
+                    <p>金额、支付类型、备注与银行条件、防重复、停止次数和刷新间隔，都可以在同一块面板里完成。</p>
                     <div class="feature-visual">
                         <div class="filter-widget" aria-hidden="true">
                             <div class="filter-row">
-                                <span>金额筛选</span>
-                                <span>已开启</span>
+                                <span>抢单设置</span>
+                                <span>条件已启用</span>
                             </div>
                             <div class="filter-values">
-                                <span>¥ 100</span>
+                                <span>¥ 0</span>
                                 <i>—</i>
-                                <span>¥ 5,000</span>
+                                <span>¥ 1,000</span>
                             </div>
                             <div class="range-track">
                                 <i class="range-handle"></i>
@@ -2930,6 +3152,11 @@
                                 <span>银行卡</span>
                                 <span>支付宝</span>
                                 <span>支付宝图片</span>
+                            </div>
+                            <div class="filter-switches">
+                                <span>防重复</span>
+                                <span>达到次数停止</span>
+                                <span>4.0 秒刷新</span>
                             </div>
                         </div>
                     </div>
@@ -2968,7 +3195,7 @@
                 <article class="feature-card feature-card--network" data-reveal>
                     <div class="feature-index">04 / ADAPTIVE NETWORK</div>
                     <h3>网络不稳，自动换条路。</h3>
-                    <p>不同网络通道自动协作。优先走快速请求，遇到限制时再交由浏览器通道处理。</p>
+                    <p>不同网络通道自动协作。优先走快速请求，遇到限制时再交由浏览器通道处理，运行轨迹会写进日志。</p>
                     <div class="network-stack" aria-label="三通道网络模式">
                         <div class="network-row">
                             <strong>SPEED</strong>
@@ -2990,9 +3217,9 @@
 
                 <article class="feature-card feature-card--sync" data-reveal>
                     <div class="feature-copy">
-                        <div class="feature-index">05 / SITE MEMORY</div>
-                        <h3>换站点，也不用重新配一遍。</h3>
-                        <p>抢单条件、网络模式和浏览器偏好按站点保存。再次进入同一个站点，设置仍然在你离开时的位置。</p>
+                        <div class="feature-index">05 / SITE RECOGNITION</div>
+                        <h3>网址贴进来，就知道怎么打开。</h3>
+                        <p>客户端自动识别站点类型，并把最近使用、抢单条件、网络模式和浏览器偏好一起记住。再次进入时，直接回到上次的状态。</p>
                     </div>
                     <div class="rule-board" aria-hidden="true">
                         <div class="rule-item">
@@ -3003,10 +3230,10 @@
                                 </svg>
                             </span>
                             <span>
-                                <strong>站点 A</strong>
-                                <small>金额 100–5,000 · 智能模式</small>
+                                <strong>支付站点 A</strong>
+                                <small>最近使用 · 自动识别 · 智能模式</small>
                             </span>
-                            <span class="rule-state">已保存</span>
+                            <span class="rule-state">已记住</span>
                         </div>
                         <div class="rule-item">
                             <span class="rule-site-icon">
@@ -3015,10 +3242,10 @@
                                 </svg>
                             </span>
                             <span>
-                                <strong>站点 B</strong>
-                                <small>金额 300–3,000 · 稳定通道</small>
+                                <strong>支付站点 B</strong>
+                                <small>金额 0–1,000 · 防重复 · 4.0 秒刷新</small>
                             </span>
-                            <span class="rule-state">已保存</span>
+                            <span class="rule-state">已记住</span>
                         </div>
                         <div class="rule-item">
                             <span class="rule-site-icon">
@@ -3027,11 +3254,75 @@
                                 </svg>
                             </span>
                             <span>
-                                <strong>站点 C</strong>
-                                <small>本地浏览器 · 自动轮询</small>
+                                <strong>支付站点 C</strong>
+                                <small>本地浏览器 · 银行与支付筛选</small>
                             </span>
-                            <span class="rule-state">已保存</span>
+                            <span class="rule-state">已记住</span>
                         </div>
+                    </div>
+                </article>
+
+                <article class="feature-card feature-card--android" data-reveal>
+                    <div class="feature-index">06 / ANDROID MIRROR</div>
+                    <h3>多台安卓设备，也能一起看。</h3>
+                    <p>连接数据线并授权 USB 调试后，每台手机会显示成独立操作卡片，可分别投屏、截图或录屏。</p>
+                    <div class="android-board" aria-hidden="true">
+                        <div class="android-device">
+                            <span class="android-device-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                                    <rect x="6" y="2.5" width="12" height="19" rx="2.5"/>
+                                    <path d="M9 6h6M10 18.5h4"/>
+                                </svg>
+                            </span>
+                            <span class="android-device-copy">
+                                <strong>安卓设备 01 <span class="device-status">已连接</span></strong>
+                                <small>USB 已授权 · 独立画面与操作</small>
+                            </span>
+                            <span class="device-actions">
+                                <span class="device-action">截图</span>
+                                <span class="device-action">录屏</span>
+                                <span class="device-action device-action--primary">开始投屏</span>
+                            </span>
+                        </div>
+                        <div class="android-device">
+                            <span class="android-device-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                                    <rect x="6" y="2.5" width="12" height="19" rx="2.5"/>
+                                    <path d="M9 6h6M10 18.5h4"/>
+                                </svg>
+                            </span>
+                            <span class="android-device-copy">
+                                <strong>安卓设备 02 <span class="device-status">已连接</span></strong>
+                                <small>多设备并行 · 互不干扰</small>
+                            </span>
+                            <span class="device-actions">
+                                <span class="device-action">截图</span>
+                                <span class="device-action">录屏</span>
+                                <span class="device-action device-action--primary">开始投屏</span>
+                            </span>
+                        </div>
+                        <div class="android-tip">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                                <path d="M12 3v11m0 0 4-4m-4 4-4-4M5 20h14"/>
+                            </svg>
+                            截图默认复制到剪贴板；录屏文件会保存到本地。
+                        </div>
+                    </div>
+                </article>
+
+                <article class="feature-card feature-card--log" data-reveal>
+                    <div class="feature-index">07 / RUNTIME LOG</div>
+                    <h3>每一步，都看得见。</h3>
+                    <p>启动、停止、条件匹配、请求模式和成功动作都会留下记录，排查问题不用靠猜。</p>
+                    <div class="runtime-log" aria-hidden="true">
+                        <div class="runtime-log-head">
+                            <span>运行日志</span>
+                            <span>● 自动滚动</span>
+                        </div>
+                        <p class="log-line"><time>[07:00:57]</time>检测到站点请求模式，已自动切换。</p>
+                        <p class="log-line"><time>[07:01:05]</time>抢单规则：<strong>金额 0–1,000 · 防重复</strong></p>
+                        <p class="log-line"><time>[07:01:12]</time>条件匹配，开始处理订单。</p>
+                        <p class="log-line"><time>[07:01:14]</time>任务已完成，等待下一次刷新。</p>
                     </div>
                 </article>
             </div>
@@ -3042,9 +3333,9 @@
                 <div class="workflow-heading" data-reveal>
                     <div>
                         <div class="section-kicker">三步开始</div>
-                        <h2 id="workflow-title">从登录到轮询，<br>路径更短。</h2>
+                        <h2 id="workflow-title">识别、设置、启动，<br>三步就位。</h2>
                     </div>
-                    <p>把准备工作留给我们，把判断时间留给你。第一次使用也不需要研究复杂配置。</p>
+                    <p>网站地址、抢单规则和安卓投屏都在同一个窗口里。第一次使用，也不用在不同的页面之间来回找。</p>
                 </div>
                 <div class="workflow-grid">
                     <article class="workflow-step" data-reveal>
@@ -3056,8 +3347,8 @@
                             </svg>
                         </div>
                         <div>
-                            <h3>选择目标站点</h3>
-                            <p>输入需要使用的站点，由客户端识别站点类型并打开对应登录页面。</p>
+                            <h3>输入网站地址</h3>
+                            <p>粘贴支付平台网址，客户端自动识别并打开登录页。最近使用的站点会保留在右侧。</p>
                         </div>
                     </article>
                     <article class="workflow-step" data-reveal>
@@ -3071,8 +3362,8 @@
                             </svg>
                         </div>
                         <div>
-                            <h3>设置订单条件</h3>
-                            <p>填写金额区间、支付类型和刷新参数，让工作台先替你筛掉不符合要求的订单。</p>
+                            <h3>配置抢单规则</h3>
+                            <p>设置金额范围、支付与银行筛选、防重复、停止次数和刷新间隔，让工作台先替你筛。</p>
                         </div>
                     </article>
                     <article class="workflow-step" data-reveal>
@@ -3083,8 +3374,8 @@
                             </svg>
                         </div>
                         <div>
-                            <h3>一键开启轮询</h3>
-                            <p>启动后自动刷新并处理符合条件的订单，运行状态和结果留在同一个界面里。</p>
+                            <h3>开始抢单并看日志</h3>
+                            <p>启动后自动轮询，需要时同时打开安卓投屏。每一步状态和结果都会留在运行日志里。</p>
                         </div>
                     </article>
                 </div>
@@ -3192,7 +3483,7 @@
                             <span>金额筛选应该怎么设置？</span>
                             <span class="faq-plus" aria-hidden="true"></span>
                         </summary>
-                        <div class="faq-answer">可以在面板中填写最低和最高金额，并配合支付类型条件使用。设置会按站点保存，再次进入同一站点时会继续沿用。</div>
+                        <div class="faq-answer">可以在面板中设置价格范围、支付类型、备注与银行筛选，并开启防重复、达到次数后停止和自定义刷新间隔。设置会按站点保存。</div>
                     </details>
                     <details class="faq-item">
                         <summary>
@@ -3208,7 +3499,15 @@
                             <span>可以在哪些 Windows 系统上使用？</span>
                             <span class="faq-plus" aria-hidden="true"></span>
                         </summary>
-                        <div class="faq-answer">当前安装包面向 Windows 10 和 Windows 11 的 64 位系统。建议使用系统已更新的稳定版本，并以管理员身份完成安装。</div>
+                        <div class="faq-answer">当前安装包面向 Windows 10 和 Windows 11 的 64 位系统。建议从本站下载最新公开版本，并在安装前确认下载来源。</div>
+                    </details>
+                    <details class="faq-item">
+                        <summary>
+                            <span class="faq-number">05</span>
+                            <span>安卓投屏支持多台设备吗？</span>
+                            <span class="faq-plus" aria-hidden="true"></span>
+                        </summary>
+                        <div class="faq-answer">支持。连接数据线并授权 USB 调试后，每台手机会显示独立卡片，可分别投屏、截图或录屏。截图默认复制到剪贴板，录屏保存到本地。</div>
                     </details>
                 </div>
             </div>
