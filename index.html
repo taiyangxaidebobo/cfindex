@@ -1,469 +1,3313 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>迅捷 - 智能代付抢单助手</title>
-    <meta name="description" content="迅捷是一款自动化订单处理与抢单辅助工具。支持多槽位账号管理、自定义价格筛选与傻瓜式一键操作。">
-    
-    <!-- Favicon -->
+    <meta name="color-scheme" content="light">
+    <meta name="theme-color" content="#f4f1e8">
+    <title>迅捷 XunJie — 多槽位代付抢单工作台</title>
+    <meta name="description" content="迅捷是一款面向 Windows 的订单处理辅助工具，支持最多 5 个独立分身、金额条件筛选、自动轮询与双浏览器模式。">
+    <link rel="canonical" href="https://cfindex.omen66omen66.workers.dev/">
     <link rel="icon" href="favicon.ico" type="image/x-icon">
     <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
-    
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
-    
+    <script>document.documentElement.classList.add("js");</script>
     <style>
         :root {
-            --bg-dark: #0b0f19;
-            --bg-card: rgba(21, 29, 46, 0.7);
-            --bg-card-hover: rgba(30, 42, 66, 0.9);
-            --border-color: rgba(255, 255, 255, 0.1);
-            
-            --primary: #00f2fe;
-            --primary-glow: rgba(0, 242, 254, 0.35);
-            --secondary: #4facfe;
-            
-            --text-main: #ffffff;
-            --text-sub: #a0aec0;
-            --text-muted: #64748b;
-            
-            --radius-lg: 16px;
-            --radius-md: 12px;
-            --radius-sm: 8px;
+            --paper: #f4f1e8;
+            --paper-deep: #e9e5da;
+            --surface: #fffdf7;
+            --ink: #0d1715;
+            --ink-soft: #17231f;
+            --ink-muted: #53605b;
+            --light-muted: #aab7b1;
+            --mint: #32e6bf;
+            --mint-deep: #0c8b77;
+            --lime: #d8ff73;
+            --orange: #ff7b54;
+            --line: rgba(13, 23, 21, 0.14);
+            --line-light: rgba(255, 255, 255, 0.12);
+            --shadow: 0 28px 80px rgba(22, 35, 31, 0.14);
+            --radius-xl: 36px;
+            --radius-lg: 26px;
+            --radius-md: 18px;
+            --container: 1240px;
         }
 
-        * {
-            margin: 0;
-            padding: 0;
+        *,
+        *::before,
+        *::after {
             box-sizing: border-box;
-            font-family: 'Noto Sans SC', system-ui, -apple-system, sans-serif;
+        }
+
+        html {
             scroll-behavior: smooth;
+            scroll-padding-top: 104px;
         }
 
         body {
-            background-color: var(--bg-dark);
-            color: var(--text-main);
-            min-height: 100vh;
+            margin: 0;
+            background:
+                radial-gradient(circle at 8% 0%, rgba(50, 230, 191, 0.12), transparent 28rem),
+                linear-gradient(180deg, var(--paper) 0%, #f7f4ec 56%, var(--paper) 100%);
+            color: var(--ink);
+            font-family: "Segoe UI Variable", "Microsoft YaHei UI", "PingFang SC", "Noto Sans SC", sans-serif;
+            font-size: 16px;
             line-height: 1.6;
-            background-image: 
-                radial-gradient(circle at 20% 15%, rgba(0, 242, 254, 0.1) 0%, transparent 40%),
-                radial-gradient(circle at 80% 85%, rgba(79, 172, 254, 0.1) 0%, transparent 40%);
-            background-attachment: fixed;
+            -webkit-font-smoothing: antialiased;
+            text-rendering: optimizeLegibility;
         }
 
-        /* 顶部导航 */
-        header {
+        body::before {
+            position: fixed;
+            z-index: -1;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(13, 23, 21, 0.025) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(13, 23, 21, 0.025) 1px, transparent 1px);
+            background-size: 44px 44px;
+            content: "";
+            mask-image: linear-gradient(to bottom, black, transparent 72%);
+            pointer-events: none;
+        }
+
+        img,
+        svg {
+            display: block;
+        }
+
+        img {
+            max-width: 100%;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button {
+            margin: 0;
+            border: 0;
+            background: none;
+            color: inherit;
+            font: inherit;
+        }
+
+        button,
+        a {
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        ::selection {
+            background: var(--mint);
+            color: var(--ink);
+        }
+
+        :focus-visible {
+            outline: 3px solid var(--mint-deep);
+            outline-offset: 4px;
+        }
+
+        .skip-link {
+            position: fixed;
+            z-index: 200;
+            top: 12px;
+            left: 12px;
+            padding: 10px 16px;
+            border-radius: 999px;
+            background: var(--ink);
+            color: var(--surface);
+            transform: translateY(-180%);
+            transition: transform 180ms ease;
+        }
+
+        .skip-link:focus {
+            transform: translateY(0);
+        }
+
+        .container {
+            width: min(calc(100% - 48px), var(--container));
+            margin-inline: auto;
+        }
+
+        .site-header {
             position: sticky;
-            top: 0;
             z-index: 100;
-            background: rgba(11, 15, 25, 0.85);
-            backdrop-filter: blur(12px);
-            border-bottom: 1px solid var(--border-color);
+            top: 0;
+            border-bottom: 1px solid transparent;
+            background: rgba(244, 241, 232, 0.76);
+            transition:
+                border-color 180ms ease,
+                background-color 180ms ease,
+                box-shadow 180ms ease;
         }
 
-        .nav-inner {
-            max-width: 1100px;
-            margin: 0 auto;
+        .site-header.is-scrolled {
+            border-bottom-color: var(--line);
+            background: rgba(244, 241, 232, 0.94);
+            box-shadow: 0 8px 30px rgba(13, 23, 21, 0.05);
+        }
+
+        .nav {
+            position: relative;
             display: flex;
+            align-items: center;
             justify-content: space-between;
-            align-items: center;
-            padding: 1rem 1.5rem;
+            width: min(calc(100% - 48px), var(--container));
+            min-height: 84px;
+            margin-inline: auto;
+            gap: 28px;
         }
 
-        .logo-area {
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            flex: 0 0 auto;
+            gap: 11px;
+            border-radius: 12px;
+        }
+
+        .brand img {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(13, 23, 21, 0.15);
+        }
+
+        .brand-copy {
+            display: grid;
+            gap: 0;
+            line-height: 1;
+        }
+
+        .brand-copy strong {
+            color: var(--ink);
+            font-size: 21px;
+            font-weight: 900;
+            letter-spacing: 0.04em;
+        }
+
+        .brand-copy small {
+            margin-top: 5px;
+            color: var(--ink-muted);
+            font-size: 9px;
+            font-weight: 800;
+            letter-spacing: 0.24em;
+        }
+
+        .nav-links {
             display: flex;
             align-items: center;
-            gap: 10px;
-            text-decoration: none;
+            gap: 34px;
+            margin-left: auto;
         }
 
-        .logo-area img {
-            width: 36px;
-            height: 36px;
-            border-radius: 8px;
-        }
-
-        .logo-name {
-            font-size: 1.4rem;
-            font-weight: 900;
-            color: #fff;
-            letter-spacing: 1px;
-        }
-
-        .tag-v {
-            font-size: 0.75rem;
-            background: rgba(0, 242, 254, 0.15);
-            color: var(--primary);
-            padding: 2px 8px;
-            border-radius: 12px;
-            border: 1px solid rgba(0, 242, 254, 0.3);
+        .nav-links a {
+            position: relative;
+            color: #3f4b46;
+            font-size: 14px;
             font-weight: 700;
+            transition: color 160ms ease;
         }
 
-        .nav-btn {
-            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
-            color: #0b0f19;
-            font-weight: 700;
-            padding: 0.6rem 1.4rem;
-            border-radius: 30px;
-            text-decoration: none;
-            font-size: 0.95rem;
-            box-shadow: 0 4px 15px var(--primary-glow);
-            transition: all 0.3s ease;
+        .nav-links a::after {
+            position: absolute;
+            right: 0;
+            bottom: -6px;
+            left: 0;
+            height: 2px;
+            border-radius: 2px;
+            background: var(--mint-deep);
+            content: "";
+            transform: scaleX(0);
+            transform-origin: right;
+            transition: transform 180ms ease;
         }
 
-        .nav-btn:hover {
+        .nav-links a:hover {
+            color: var(--ink);
+        }
+
+        .nav-links a:hover::after {
+            transform: scaleX(1);
+            transform-origin: left;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 50px;
+            padding: 0 22px;
+            border: 1px solid transparent;
+            border-radius: 999px;
+            background: var(--ink);
+            color: var(--surface);
+            font-size: 14px;
+            font-weight: 800;
+            line-height: 1;
+            white-space: nowrap;
+            transition:
+                transform 180ms ease,
+                box-shadow 180ms ease,
+                background-color 180ms ease,
+                color 180ms ease,
+                border-color 180ms ease;
+        }
+
+        .button svg {
+            width: 18px;
+            height: 18px;
+            margin-left: 9px;
+            transition: transform 180ms ease;
+        }
+
+        .button:hover {
             transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(0, 242, 254, 0.5);
         }
 
-        /* 主视口大banner */
+        .button:hover svg {
+            transform: translate(2px, -2px);
+        }
+
+        .button--small {
+            min-height: 44px;
+            padding-inline: 18px;
+            font-size: 13px;
+        }
+
+        .button--mint {
+            background: var(--mint);
+            color: var(--ink);
+            box-shadow: 0 12px 34px rgba(50, 230, 191, 0.2);
+        }
+
+        .button--mint:hover {
+            box-shadow: 0 16px 40px rgba(50, 230, 191, 0.36);
+        }
+
+        .button--lime {
+            background: var(--lime);
+            color: var(--ink);
+            box-shadow: 0 12px 34px rgba(216, 255, 115, 0.16);
+        }
+
+        .button--lime:hover {
+            box-shadow: 0 16px 40px rgba(216, 255, 115, 0.28);
+        }
+
+        .button--ghost-light {
+            border-color: rgba(255, 255, 255, 0.2);
+            background: rgba(255, 255, 255, 0.06);
+            color: var(--surface);
+            backdrop-filter: blur(10px);
+        }
+
+        .button--ghost-light:hover {
+            border-color: rgba(255, 255, 255, 0.4);
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .menu-toggle {
+            display: none;
+            position: relative;
+            width: 44px;
+            height: 44px;
+            border: 1px solid var(--line);
+            border-radius: 50%;
+            cursor: pointer;
+        }
+
+        .menu-toggle span {
+            position: absolute;
+            left: 12px;
+            width: 18px;
+            height: 2px;
+            border-radius: 2px;
+            background: var(--ink);
+            transition: transform 180ms ease, top 180ms ease;
+        }
+
+        .menu-toggle span:first-child {
+            top: 16px;
+        }
+
+        .menu-toggle span:last-child {
+            top: 24px;
+        }
+
+        .nav.is-open .menu-toggle span:first-child {
+            top: 21px;
+            transform: rotate(45deg);
+        }
+
+        .nav.is-open .menu-toggle span:last-child {
+            top: 21px;
+            transform: rotate(-45deg);
+        }
+
+        .mobile-menu {
+            display: none;
+        }
+
+        main {
+            overflow: clip;
+        }
+
         .hero {
-            max-width: 1100px;
-            margin: 0 auto;
-            padding: 4rem 1.5rem 2rem;
-            text-align: center;
+            padding-top: 20px;
         }
 
-        .hero-badge {
-            display: inline-block;
-            background: rgba(0, 242, 254, 0.1);
-            border: 1px solid rgba(0, 242, 254, 0.25);
-            color: var(--primary);
-            padding: 6px 18px;
-            border-radius: 20px;
-            font-size: 0.9rem;
-            font-weight: 700;
-            margin-bottom: 1.5rem;
+        .hero-panel {
+            position: relative;
+            isolation: isolate;
+            width: min(calc(100% - 48px), var(--container));
+            margin-inline: auto;
+            overflow: hidden;
+            padding: 74px 72px 70px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: var(--radius-xl);
+            background:
+                radial-gradient(circle at 89% 14%, rgba(50, 230, 191, 0.2), transparent 25rem),
+                radial-gradient(circle at 5% 105%, rgba(216, 255, 115, 0.11), transparent 27rem),
+                var(--ink);
+            box-shadow: 0 35px 100px rgba(13, 23, 21, 0.2);
+            color: var(--surface);
+        }
+
+        .hero-panel::before {
+            position: absolute;
+            z-index: -1;
+            top: -110px;
+            right: -70px;
+            width: 430px;
+            height: 430px;
+            border: 1px solid rgba(50, 230, 191, 0.22);
+            border-radius: 50%;
+            content: "";
+            box-shadow:
+                0 0 0 68px rgba(50, 230, 191, 0.035),
+                0 0 0 138px rgba(50, 230, 191, 0.02);
+        }
+
+        .hero-panel::after {
+            position: absolute;
+            z-index: -1;
+            inset: 0;
+            background-image: radial-gradient(rgba(255, 255, 255, 0.14) 0.7px, transparent 0.7px);
+            background-size: 18px 18px;
+            content: "";
+            mask-image: linear-gradient(105deg, transparent 20%, black 100%);
+            opacity: 0.2;
+            pointer-events: none;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1.02fr) minmax(440px, 0.98fr);
+            align-items: center;
+            gap: 56px;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            margin-bottom: 26px;
+            padding: 7px 13px 7px 9px;
+            border: 1px solid rgba(50, 230, 191, 0.24);
+            border-radius: 999px;
+            background: rgba(50, 230, 191, 0.07);
+            color: #bff8e9;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 0.12em;
+            line-height: 1.2;
+        }
+
+        .eyebrow-dot {
+            position: relative;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--mint);
+            box-shadow: 0 0 0 4px rgba(50, 230, 191, 0.12);
+        }
+
+        .eyebrow-dot::after {
+            position: absolute;
+            inset: -4px;
+            border: 1px solid rgba(50, 230, 191, 0.5);
+            border-radius: inherit;
+            content: "";
+            animation: pulse-ring 2.4s ease-out infinite;
+        }
+
+        @keyframes pulse-ring {
+            0% {
+                opacity: 0.85;
+                transform: scale(0.7);
+            }
+            75%,
+            100% {
+                opacity: 0;
+                transform: scale(1.9);
+            }
         }
 
         .hero h1 {
-            font-size: 3rem;
+            max-width: 680px;
+            margin: 0;
+            font-size: clamp(50px, 5.2vw, 76px);
             font-weight: 900;
-            margin-bottom: 1.2rem;
-            line-height: 1.25;
+            letter-spacing: -0.06em;
+            line-height: 1.08;
+        }
+
+        .hero h1 em {
+            position: relative;
+            display: inline-block;
+            color: var(--mint);
+            font-style: normal;
+        }
+
+        .hero h1 em::after {
+            position: absolute;
+            right: 2px;
+            bottom: 2px;
+            left: 5px;
+            z-index: -1;
+            height: 10px;
+            border-radius: 99px;
+            background: rgba(50, 230, 191, 0.18);
+            content: "";
+            transform: rotate(-1.5deg);
         }
 
         .hero h1 span {
-            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
+            color: #d6dfda;
         }
 
-        .hero p {
-            font-size: 1.15rem;
-            color: var(--text-sub);
-            max-width: 680px;
-            margin: 0 auto 2.5rem;
+        .hero-copy > p {
+            max-width: 570px;
+            margin: 28px 0 0;
+            color: #b9c5c0;
+            font-size: 17px;
+            line-height: 1.8;
         }
 
-        .cta-btn {
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 34px;
+        }
+
+        .hero-meta {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0;
+            margin-top: 32px;
+            color: #94a39d;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .hero-meta span {
             display: inline-flex;
             align-items: center;
-            gap: 8px;
-            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
-            color: #0b0f19;
-            font-size: 1.1rem;
-            font-weight: 800;
-            padding: 0.9rem 2.5rem;
-            border-radius: 40px;
-            text-decoration: none;
-            box-shadow: 0 6px 25px var(--primary-glow);
-            transition: all 0.3s ease;
+            gap: 7px;
         }
 
-        .cta-btn:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 8px 35px rgba(0, 242, 254, 0.6);
+        .hero-meta span + span::before {
+            width: 1px;
+            height: 12px;
+            margin: 0 15px;
+            background: rgba(255, 255, 255, 0.16);
+            content: "";
         }
 
-        /* 4大真实功能 */
-        .features {
-            max-width: 1100px;
-            margin: 3rem auto;
-            padding: 0 1.5rem;
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-            gap: 1.5rem;
+        .hero-meta svg {
+            width: 15px;
+            height: 15px;
+            color: var(--mint);
         }
 
-        .card {
-            background: var(--bg-card);
-            border: 1px solid var(--border-color);
-            border-radius: var(--radius-lg);
-            padding: 2rem 1.5rem;
-            text-align: center;
-            transition: all 0.3s ease;
+        .product-stage {
+            position: relative;
+            min-width: 0;
+            perspective: 1400px;
         }
 
-        .card:hover {
-            background: var(--bg-card-hover);
-            border-color: var(--primary);
-            transform: translateY(-4px);
+        .product-glow {
+            position: absolute;
+            inset: 12% 9% 5%;
+            border-radius: 50%;
+            background: rgba(50, 230, 191, 0.24);
+            filter: blur(80px);
+            opacity: 0.65;
         }
 
-        .icon {
-            font-size: 2.5rem;
-            margin-bottom: 1rem;
+        .app-window {
+            position: relative;
+            overflow: hidden;
+            padding: 9px;
+            border: 1px solid rgba(255, 255, 255, 0.32);
+            border-radius: 22px;
+            background: #f1f2ec;
+            box-shadow:
+                0 45px 80px rgba(0, 0, 0, 0.38),
+                0 2px 0 rgba(255, 255, 255, 0.6) inset;
+            color: var(--ink);
+            transform: rotateY(-4deg) rotateX(1.5deg) rotateZ(0.8deg);
+            transform-style: preserve-3d;
         }
 
-        .card h3 {
-            font-size: 1.25rem;
-            font-weight: 700;
-            margin-bottom: 0.6rem;
-        }
-
-        .card p {
-            font-size: 0.92rem;
-            color: var(--text-sub);
-        }
-
-        /* 下载板块 */
-        .download-box {
-            max-width: 800px;
-            margin: 4rem auto;
-            padding: 3rem 2rem;
-            background: rgba(21, 29, 46, 0.8);
-            border: 1px solid var(--border-color);
-            border-radius: var(--radius-lg);
-            text-align: center;
-            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
-        }
-
-        .download-box h2 {
-            font-size: 2rem;
-            font-weight: 800;
-            margin-bottom: 0.8rem;
-        }
-
-        .download-box p {
-            color: var(--text-sub);
-            margin-bottom: 2rem;
-        }
-
-        .download-item {
-            background: rgba(255, 255, 255, 0.04);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: var(--radius-md);
-            padding: 1.5rem;
+        .app-titlebar {
             display: flex;
-            justify-content: space-between;
             align-items: center;
-            max-width: 550px;
-            margin: 0 auto 1.5rem;
+            height: 38px;
+            padding: 0 8px 4px;
         }
 
-        .dl-info {
-            text-align: left;
+        .app-titlebar-logo {
+            display: grid;
+            width: 22px;
+            height: 22px;
+            place-items: center;
+            border-radius: 7px;
+            background: var(--ink);
+            color: var(--mint);
+            font-size: 9px;
+            font-weight: 900;
         }
 
-        .dl-info h4 {
-            font-size: 1.1rem;
+        .app-titlebar-title {
+            margin-left: 9px;
+            color: #47534e;
+            font-size: 9px;
+            font-weight: 800;
+        }
+
+        .app-titlebar-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            margin-left: auto;
+            margin-right: 8px;
+            color: #53605b;
+            font-size: 8px;
+            font-weight: 800;
+        }
+
+        .app-titlebar-status::before {
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: #13a987;
+            content: "";
+        }
+
+        .window-dots {
+            display: flex;
+            gap: 5px;
+        }
+
+        .window-dots i {
+            display: block;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #c7ccc8;
+        }
+
+        .app-window-body {
+            display: grid;
+            grid-template-columns: 72px minmax(0, 1fr);
+            min-height: 390px;
+            overflow: hidden;
+            border-radius: 14px;
+            background: #fbfcf8;
+        }
+
+        .slot-rail {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 13px 9px;
+            background: #111b18;
+            color: white;
+        }
+
+        .rail-title {
+            margin-bottom: 12px;
+            color: #7e918a;
+            font-size: 7px;
+            font-weight: 800;
+            letter-spacing: 0.16em;
+        }
+
+        .slot-item {
+            position: relative;
+            display: grid;
+            width: 38px;
+            height: 42px;
+            margin-bottom: 7px;
+            place-items: center;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 11px;
+            background: rgba(255, 255, 255, 0.04);
+            color: #8da098;
+            font-size: 9px;
+            font-weight: 900;
+        }
+
+        .slot-item.is-active {
+            border-color: rgba(50, 230, 191, 0.34);
+            background: var(--mint);
+            box-shadow: 0 9px 22px rgba(50, 230, 191, 0.2);
+            color: var(--ink);
+        }
+
+        .slot-item.is-online::after {
+            position: absolute;
+            right: 4px;
+            bottom: 4px;
+            width: 5px;
+            height: 5px;
+            border: 1.5px solid #111b18;
+            border-radius: 50%;
+            background: #54f1a7;
+            content: "";
+        }
+
+        .slot-item.is-active.is-online::after {
+            border-color: var(--mint);
+        }
+
+        .slot-add {
+            display: grid;
+            width: 38px;
+            height: 38px;
+            margin-top: auto;
+            place-items: center;
+            border: 1px dashed rgba(255, 255, 255, 0.2);
+            border-radius: 11px;
+            color: #80938b;
+            font-size: 18px;
+            font-weight: 300;
+        }
+
+        .dashboard {
+            min-width: 0;
+            padding: 18px 18px 16px;
+            background:
+                linear-gradient(rgba(13, 23, 21, 0.026) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(13, 23, 21, 0.026) 1px, transparent 1px),
+                #fbfcf8;
+            background-size: 20px 20px;
+        }
+
+        .dashboard-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .dashboard-site {
+            display: grid;
+            gap: 2px;
+        }
+
+        .dashboard-site small {
+            color: #7b8681;
+            font-size: 7px;
+            font-weight: 800;
+            letter-spacing: 0.08em;
+        }
+
+        .dashboard-site strong {
+            font-size: 13px;
+            font-weight: 900;
+            letter-spacing: -0.02em;
+        }
+
+        .run-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 5px 8px;
+            border: 1px solid rgba(12, 139, 119, 0.18);
+            border-radius: 999px;
+            background: rgba(50, 230, 191, 0.12);
+            color: #08715f;
+            font-size: 7px;
+            font-weight: 900;
+        }
+
+        .run-pill::before {
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: #0daa88;
+            content: "";
+        }
+
+        .dashboard-stats {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 7px;
+            margin-top: 15px;
+        }
+
+        .mini-stat {
+            padding: 10px;
+            border: 1px solid rgba(13, 23, 21, 0.08);
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.86);
+        }
+
+        .mini-stat small {
+            display: block;
+            margin-bottom: 3px;
+            color: #7a8680;
+            font-size: 6.5px;
+            font-weight: 800;
+        }
+
+        .mini-stat strong {
+            font-size: 15px;
+            font-weight: 900;
+            line-height: 1;
+        }
+
+        .mini-stat em {
+            margin-left: 3px;
+            color: #6c7772;
+            font-size: 6.5px;
+            font-style: normal;
+        }
+
+        .order-panel {
+            margin-top: 9px;
+            padding: 12px;
+            border: 1px solid rgba(13, 23, 21, 0.08);
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.92);
+        }
+
+        .order-panel-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+
+        .order-panel-head strong {
+            font-size: 8px;
+            font-weight: 900;
+        }
+
+        .order-panel-head span {
+            color: #8a948f;
+            font-size: 6px;
             font-weight: 700;
         }
 
-        .dl-info span {
-            font-size: 0.85rem;
-            color: var(--text-sub);
+        .order-row {
+            display: grid;
+            grid-template-columns: 25px minmax(0, 1fr) auto auto;
+            align-items: center;
+            gap: 8px;
+            padding: 7px 0;
+            border-top: 1px solid rgba(13, 23, 21, 0.06);
         }
 
-        /* 历史版本下载 */
-        .history-grid {
+        .order-row:first-of-type {
+            border-top: 0;
+        }
+
+        .pay-icon {
+            display: grid;
+            width: 24px;
+            height: 24px;
+            place-items: center;
+            border-radius: 7px;
+            background: #eaf1ee;
+            color: #2f5b50;
+            font-size: 7px;
+            font-weight: 900;
+        }
+
+        .pay-icon.alipay {
+            background: #e6f6fb;
+            color: #0579aa;
+        }
+
+        .pay-icon.image {
+            background: #fff0e9;
+            color: #b04b2b;
+        }
+
+        .order-name {
+            min-width: 0;
+        }
+
+        .order-name strong {
+            display: block;
+            overflow: hidden;
+            font-size: 7.5px;
+            font-weight: 800;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .order-name small {
+            display: block;
+            margin-top: 1px;
+            color: #87918c;
+            font-size: 6px;
+        }
+
+        .order-amount {
+            font-size: 8px;
+            font-weight: 900;
+        }
+
+        .order-state {
+            padding: 3px 5px;
+            border-radius: 99px;
+            background: #eef1ef;
+            color: #76817c;
+            font-size: 5.8px;
+            font-weight: 800;
+        }
+
+        .order-state.match {
+            background: rgba(50, 230, 191, 0.15);
+            color: #08715f;
+        }
+
+        .preview-chip {
+            position: absolute;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 13px;
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            border-radius: 13px;
+            background: rgba(20, 32, 28, 0.84);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.24);
+            color: white;
+            font-size: 9px;
+            font-weight: 800;
+            backdrop-filter: blur(14px);
+        }
+
+        .preview-chip svg {
+            width: 14px;
+            height: 14px;
+            color: var(--mint);
+        }
+
+        .preview-chip--top {
+            top: -20px;
+            right: 22px;
+        }
+
+        .preview-chip--bottom {
+            bottom: -18px;
+            left: -22px;
+        }
+
+        .metrics-wrap {
+            width: min(calc(100% - 48px), 1060px);
+            margin: 0 auto;
+        }
+
+        .metrics {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            margin-top: 34px;
+            padding: 26px 0;
+            border-top: 1px solid var(--line);
+            border-bottom: 1px solid var(--line);
+        }
+
+        .metric {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 13px;
+            padding: 0 22px;
+        }
+
+        .metric + .metric {
+            border-left: 1px solid var(--line);
+        }
+
+        .metric strong {
+            font-size: 30px;
+            font-weight: 900;
+            letter-spacing: -0.05em;
+            line-height: 1;
+        }
+
+        .metric span {
+            color: var(--ink-muted);
+            font-size: 12px;
+            font-weight: 700;
+            line-height: 1.35;
+        }
+
+        .section {
+            width: min(calc(100% - 48px), var(--container));
+            margin: 122px auto 0;
+        }
+
+        .section-heading {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(280px, 410px);
+            align-items: end;
+            gap: 48px;
+            margin-bottom: 42px;
+        }
+
+        .section-kicker {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            margin-bottom: 18px;
+            color: var(--mint-deep);
+            font-size: 11px;
+            font-weight: 900;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+        }
+
+        .section-kicker::before {
+            width: 24px;
+            height: 2px;
+            border-radius: 2px;
+            background: currentColor;
+            content: "";
+        }
+
+        .section-heading h2 {
+            max-width: 760px;
+            margin: 0;
+            font-size: clamp(38px, 4.2vw, 58px);
+            font-weight: 900;
+            letter-spacing: -0.055em;
+            line-height: 1.12;
+        }
+
+        .section-heading h2 em {
+            color: var(--mint-deep);
+            font-style: normal;
+            white-space: nowrap;
+        }
+
+        .section-heading > p {
+            margin: 0 0 6px;
+            color: var(--ink-muted);
+            font-size: 15px;
+            line-height: 1.8;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(12, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .feature-card {
+            position: relative;
+            isolation: isolate;
+            display: flex;
+            min-height: 390px;
+            flex-direction: column;
+            overflow: hidden;
+            padding: 32px;
+            border: 1px solid var(--line);
+            border-radius: var(--radius-lg);
+            background: rgba(255, 253, 247, 0.82);
+            box-shadow: 0 18px 50px rgba(13, 23, 21, 0.04);
+        }
+
+        .feature-card--slots {
+            grid-column: span 7;
+        }
+
+        .feature-card--filter {
+            grid-column: span 5;
+            background:
+                radial-gradient(circle at 98% 0%, rgba(50, 230, 191, 0.18), transparent 17rem),
+                var(--ink);
+            color: var(--surface);
+        }
+
+        .feature-card--browser {
+            grid-column: span 5;
+            background: #e8e4d9;
+        }
+
+        .feature-card--network {
+            grid-column: span 7;
+            background:
+                radial-gradient(circle at 92% 12%, rgba(216, 255, 115, 0.1), transparent 18rem),
+                var(--ink);
+            color: var(--surface);
+        }
+
+        .feature-card--sync {
+            display: grid;
+            min-height: 330px;
+            grid-column: span 12;
+            grid-template-columns: minmax(280px, 0.78fr) minmax(0, 1.22fr);
+            align-items: center;
+            gap: 60px;
+            background:
+                linear-gradient(115deg, rgba(50, 230, 191, 0.16), transparent 45%),
+                var(--surface);
+        }
+
+        .feature-index {
+            display: inline-flex;
+            width: fit-content;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 32px;
+            color: var(--ink-muted);
+            font-size: 10px;
+            font-weight: 900;
+            letter-spacing: 0.14em;
+        }
+
+        .feature-index::before {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--mint-deep);
+            content: "";
+        }
+
+        .feature-card--filter .feature-index,
+        .feature-card--network .feature-index {
+            color: #91a39c;
+        }
+
+        .feature-card--filter .feature-index::before,
+        .feature-card--network .feature-index::before {
+            background: var(--mint);
+        }
+
+        .feature-card h3 {
+            margin: 0;
+            font-size: 28px;
+            font-weight: 900;
+            letter-spacing: -0.04em;
+            line-height: 1.2;
+        }
+
+        .feature-card > p,
+        .feature-copy p {
+            max-width: 480px;
+            margin: 13px 0 0;
+            color: var(--ink-muted);
+            font-size: 14px;
+            line-height: 1.75;
+        }
+
+        .feature-card--filter > p,
+        .feature-card--network > p {
+            color: #a9b6b1;
+        }
+
+        .feature-visual {
+            position: relative;
+            min-height: 170px;
+            flex: 1;
+            margin-top: 24px;
+        }
+
+        .slot-orbit {
+            position: absolute;
+            right: 50%;
+            bottom: -24px;
+            width: 310px;
+            height: 230px;
+            transform: translateX(50%);
+        }
+
+        .orbit-ring {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 220px;
+            height: 135px;
+            border: 1px dashed rgba(12, 139, 119, 0.28);
+            border-radius: 50%;
+            transform: translate(-50%, -50%) rotate(-8deg);
+        }
+
+        .orbit-core {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            display: grid;
+            width: 110px;
+            height: 110px;
+            place-items: center;
+            border: 1px solid rgba(12, 139, 119, 0.18);
+            border-radius: 50%;
+            background: var(--mint);
+            box-shadow:
+                0 0 0 14px rgba(50, 230, 191, 0.08),
+                0 16px 38px rgba(12, 139, 119, 0.17);
+            text-align: center;
+            transform: translate(-50%, -50%);
+        }
+
+        .orbit-core strong {
+            display: block;
+            margin-top: 14px;
+            font-size: 36px;
+            font-weight: 900;
+            letter-spacing: -0.06em;
+            line-height: 0.9;
+        }
+
+        .orbit-core span {
+            display: block;
+            margin-top: -10px;
+            color: #125f52;
+            font-size: 9px;
+            font-weight: 900;
+        }
+
+        .slot-bubble {
+            position: absolute;
+            display: grid;
+            width: 48px;
+            height: 48px;
+            place-items: center;
+            border: 1px solid rgba(13, 23, 21, 0.1);
+            border-radius: 16px;
+            background: var(--surface);
+            box-shadow: 0 10px 24px rgba(13, 23, 21, 0.08);
+            color: #40504a;
+            font-size: 11px;
+            font-weight: 900;
+        }
+
+        .slot-bubble:nth-of-type(1) {
+            top: 4px;
+            left: 12px;
+            transform: rotate(-8deg);
+        }
+
+        .slot-bubble:nth-of-type(2) {
+            top: 20px;
+            right: 3px;
+            transform: rotate(7deg);
+        }
+
+        .slot-bubble:nth-of-type(3) {
+            right: 38px;
+            bottom: 0;
+            transform: rotate(-5deg);
+        }
+
+        .slot-bubble:nth-of-type(4) {
+            bottom: 2px;
+            left: 37px;
+            transform: rotate(5deg);
+        }
+
+        .slot-bubble:nth-of-type(5) {
+            top: 80px;
+            left: -10px;
+            transform: rotate(-4deg);
+        }
+
+        .filter-widget {
+            position: absolute;
+            right: 0;
+            bottom: 4px;
+            left: 0;
+            padding: 18px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 17px;
+            background: rgba(255, 255, 255, 0.055);
+        }
+
+        .filter-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            color: #9daca6;
+            font-size: 10px;
+            font-weight: 800;
+        }
+
+        .filter-values {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            margin-top: 14px;
+        }
+
+        .filter-values span {
+            flex: 1;
+            padding: 8px 10px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 9px;
+            background: rgba(0, 0, 0, 0.16);
+            color: white;
+            font-size: 12px;
+            font-weight: 900;
+        }
+
+        .filter-values i {
+            color: #72837c;
+            font-style: normal;
+        }
+
+        .range-track {
+            position: relative;
+            height: 3px;
+            margin: 19px 3px 14px;
+            border-radius: 99px;
+            background: rgba(255, 255, 255, 0.12);
+        }
+
+        .range-track::before {
+            position: absolute;
+            inset: 0 19% 0 12%;
+            border-radius: inherit;
+            background: var(--mint);
+            content: "";
+        }
+
+        .range-handle {
+            position: absolute;
+            top: 50%;
+            width: 12px;
+            height: 12px;
+            border: 3px solid var(--ink);
+            border-radius: 50%;
+            background: var(--mint);
+            box-shadow: 0 0 0 3px rgba(50, 230, 191, 0.16);
+            transform: translateY(-50%);
+        }
+
+        .range-handle:first-of-type {
+            left: 10%;
+        }
+
+        .range-handle:last-of-type {
+            right: 17%;
+        }
+
+        .filter-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 15px;
+        }
+
+        .filter-chips span {
+            padding: 4px 7px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 99px;
+            color: #b4c1bc;
+            font-size: 8px;
+            font-weight: 800;
+        }
+
+        .filter-chips span:first-child {
+            border-color: rgba(50, 230, 191, 0.25);
+            background: rgba(50, 230, 191, 0.1);
+            color: var(--mint);
+        }
+
+        .browser-switch {
+            position: absolute;
+            right: 0;
+            bottom: 0;
+            left: 0;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .browser-option {
+            min-width: 0;
+            padding: 14px;
+            border: 1px solid rgba(13, 23, 21, 0.12);
+            border-radius: 15px;
+            background: rgba(255, 253, 247, 0.68);
+        }
+
+        .browser-option.is-active {
+            border-color: rgba(12, 139, 119, 0.26);
+            background: var(--surface);
+            box-shadow: 0 12px 30px rgba(13, 23, 21, 0.07);
+        }
+
+        .browser-icon {
+            display: grid;
+            width: 34px;
+            height: 34px;
+            margin-bottom: 13px;
+            place-items: center;
+            border-radius: 10px;
+            background: #edf0ec;
+        }
+
+        .browser-option.is-active .browser-icon {
+            background: rgba(50, 230, 191, 0.2);
+            color: var(--mint-deep);
+        }
+
+        .browser-icon svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        .browser-option strong {
+            display: block;
+            overflow: hidden;
+            font-size: 12px;
+            font-weight: 900;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .browser-option small {
+            display: block;
+            margin-top: 3px;
+            color: #77827d;
+            font-size: 9px;
+            font-weight: 700;
+        }
+
+        .network-stack {
+            display: grid;
+            gap: 8px;
+            margin-top: auto;
+        }
+
+        .network-row {
+            display: grid;
+            grid-template-columns: 94px minmax(0, 1fr) auto;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 13px;
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.045);
+        }
+
+        .network-row strong {
+            color: var(--lime);
+            font-size: 9px;
+            font-weight: 900;
+            letter-spacing: 0.08em;
+        }
+
+        .network-row span {
+            color: #b6c2bd;
+            font-size: 10px;
+            font-weight: 700;
+        }
+
+        .network-row i {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--mint);
+            box-shadow: 0 0 0 4px rgba(50, 230, 191, 0.08);
+        }
+
+        .rule-board {
+            display: grid;
+            gap: 9px;
+            padding: 15px;
+            border: 1px solid var(--line);
+            border-radius: 18px;
+            background: rgba(244, 241, 232, 0.7);
+        }
+
+        .rule-item {
+            display: grid;
+            grid-template-columns: 34px minmax(0, 1fr) auto;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            background: var(--surface);
+        }
+
+        .rule-site-icon {
+            display: grid;
+            width: 34px;
+            height: 34px;
+            place-items: center;
+            border-radius: 10px;
+            background: #edf0ed;
+            color: #46534e;
+        }
+
+        .rule-site-icon svg {
+            width: 17px;
+            height: 17px;
+        }
+
+        .rule-item strong {
+            display: block;
+            font-size: 11px;
+            font-weight: 900;
+        }
+
+        .rule-item small {
+            display: block;
+            margin-top: 2px;
+            color: #7c8782;
+            font-size: 8px;
+            font-weight: 700;
+        }
+
+        .rule-state {
+            padding: 4px 7px;
+            border-radius: 999px;
+            background: rgba(50, 230, 191, 0.15);
+            color: #08715f;
+            font-size: 8px;
+            font-weight: 900;
+        }
+
+        .workflow-panel {
+            position: relative;
+            overflow: hidden;
+            padding: 64px;
+            border: 1px solid var(--line);
+            border-radius: var(--radius-xl);
+            background: var(--paper-deep);
+        }
+
+        .workflow-panel::after {
+            position: absolute;
+            right: -120px;
+            bottom: -230px;
+            width: 480px;
+            height: 480px;
+            border: 1px solid rgba(12, 139, 119, 0.15);
+            border-radius: 50%;
+            content: "";
+            box-shadow:
+                0 0 0 70px rgba(12, 139, 119, 0.025),
+                0 0 0 140px rgba(12, 139, 119, 0.02);
+        }
+
+        .workflow-heading {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            align-items: end;
+            justify-content: space-between;
+            gap: 40px;
+            margin-bottom: 48px;
+        }
+
+        .workflow-heading h2 {
+            max-width: 700px;
+            margin: 0;
+            font-size: clamp(38px, 4vw, 54px);
+            font-weight: 900;
+            letter-spacing: -0.055em;
+            line-height: 1.12;
+        }
+
+        .workflow-heading p {
+            max-width: 340px;
+            margin: 0;
+            color: var(--ink-muted);
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .workflow-grid {
+            position: relative;
+            z-index: 1;
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .workflow-step {
+            position: relative;
+            min-height: 245px;
+            padding: 24px;
+            border: 1px solid rgba(13, 23, 21, 0.11);
+            border-radius: 20px;
+            background: rgba(255, 253, 247, 0.72);
+        }
+
+        .workflow-step-number {
+            color: var(--mint-deep);
+            font-size: 11px;
+            font-weight: 900;
+            letter-spacing: 0.15em;
+        }
+
+        .workflow-step-icon {
+            display: grid;
+            width: 54px;
+            height: 54px;
+            margin: 28px 0 20px;
+            place-items: center;
+            border-radius: 16px;
+            background: var(--ink);
+            color: var(--mint);
+            box-shadow: 0 12px 28px rgba(13, 23, 21, 0.14);
+        }
+
+        .workflow-step-icon svg {
+            width: 24px;
+            height: 24px;
+        }
+
+        .workflow-step h3 {
+            margin: 0;
+            font-size: 20px;
+            font-weight: 900;
+            letter-spacing: -0.03em;
+        }
+
+        .workflow-step p {
+            margin: 7px 0 0;
+            color: var(--ink-muted);
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        .download-panel {
+            position: relative;
+            isolation: isolate;
+            display: grid;
+            grid-template-columns: minmax(0, 0.88fr) minmax(420px, 1.12fr);
+            align-items: center;
+            overflow: hidden;
+            gap: 64px;
+            padding: 70px;
+            border-radius: var(--radius-xl);
+            background:
+                radial-gradient(circle at 91% 8%, rgba(50, 230, 191, 0.18), transparent 24rem),
+                var(--ink);
+            color: var(--surface);
+            box-shadow: 0 30px 80px rgba(13, 23, 21, 0.18);
+        }
+
+        .download-panel::before {
+            position: absolute;
+            z-index: -1;
+            right: 16%;
+            bottom: -170px;
+            width: 420px;
+            height: 420px;
+            border: 1px solid rgba(50, 230, 191, 0.17);
+            border-radius: 50%;
+            content: "";
+            box-shadow: 0 0 0 65px rgba(50, 230, 191, 0.025);
+        }
+
+        .download-copy .section-kicker {
+            color: var(--mint);
+        }
+
+        .download-copy h2 {
+            margin: 0;
+            font-size: clamp(40px, 4.6vw, 62px);
+            font-weight: 900;
+            letter-spacing: -0.06em;
+            line-height: 1.08;
+        }
+
+        .download-copy > p {
+            max-width: 480px;
+            margin: 24px 0 0;
+            color: #aebbb6;
+            font-size: 15px;
+            line-height: 1.8;
+        }
+
+        .download-trust {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px;
+            margin-top: 28px;
+            color: #93a39d;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .download-trust span {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .download-trust svg {
+            width: 15px;
+            height: 15px;
+            color: var(--mint);
+        }
+
+        .download-card {
+            padding: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            border-radius: 25px;
+            background: rgba(255, 255, 255, 0.07);
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.18);
+            backdrop-filter: blur(16px);
+        }
+
+        .file-heading {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding-bottom: 23px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        .file-icon {
+            display: grid;
+            width: 56px;
+            height: 56px;
+            flex: 0 0 auto;
+            place-items: center;
+            border-radius: 16px;
+            background: var(--lime);
+            color: var(--ink);
+        }
+
+        .file-icon svg {
+            width: 25px;
+            height: 25px;
+        }
+
+        .file-title {
+            min-width: 0;
+        }
+
+        .file-title strong {
+            display: block;
+            font-size: 18px;
+            font-weight: 900;
+            letter-spacing: -0.02em;
+        }
+
+        .file-title span {
+            display: block;
+            margin-top: 3px;
+            color: #9eada7;
+            font-size: 10px;
+            font-weight: 700;
+        }
+
+        .version-badge {
+            margin-left: auto;
+            padding: 6px 9px;
+            border: 1px solid rgba(50, 230, 191, 0.2);
+            border-radius: 999px;
+            background: rgba(50, 230, 191, 0.1);
+            color: var(--mint);
+            font-size: 9px;
+            font-weight: 900;
+            white-space: nowrap;
+        }
+
+        .download-facts {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            padding: 21px 0;
+        }
+
+        .download-facts div {
+            display: grid;
+            gap: 3px;
+        }
+
+        .download-facts small {
+            color: #82928c;
+            font-size: 9px;
+            font-weight: 700;
+        }
+
+        .download-facts strong {
+            color: #eef5f1;
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        .download-card .button {
+            width: 100%;
+        }
+
+        .download-source {
+            margin: 12px 0 0;
+            color: #74837d;
+            font-size: 9px;
+            line-height: 1.5;
+            text-align: center;
+        }
+
+        .history {
+            margin-top: 17px;
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            background: rgba(255, 253, 247, 0.58);
+        }
+
+        .history summary {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 17px 20px;
+            color: var(--ink-muted);
+            font-size: 12px;
+            font-weight: 800;
+            cursor: pointer;
+            list-style: none;
+        }
+
+        .history summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .history summary::after {
+            color: var(--ink);
+            content: "+";
+            font-size: 18px;
+            font-weight: 500;
+            transition: transform 180ms ease;
+        }
+
+        .history[open] summary::after {
+            transform: rotate(45deg);
+        }
+
+        .history-list {
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 1.2rem;
+            gap: 9px;
+            padding: 0 12px 12px;
         }
 
-        .history-grid .download-item {
-            max-width: none;
+        .history-link {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 14px;
+            border: 1px solid var(--line);
+            border-radius: 11px;
+            background: var(--surface);
+            font-size: 11px;
+            font-weight: 900;
+            transition:
+                border-color 160ms ease,
+                transform 160ms ease;
+        }
+
+        .history-link:hover {
+            border-color: rgba(12, 139, 119, 0.38);
+            transform: translateY(-1px);
+        }
+
+        .history-link span {
+            color: var(--ink-muted);
+            font-size: 9px;
+            font-weight: 700;
+        }
+
+        .faq-layout {
+            display: grid;
+            grid-template-columns: minmax(260px, 0.74fr) minmax(0, 1.26fr);
+            align-items: start;
+            gap: 80px;
+        }
+
+        .faq-intro {
+            position: sticky;
+            top: 118px;
+        }
+
+        .faq-intro h2 {
             margin: 0;
-            flex-direction: column;
-            align-items: stretch;
-            gap: 1rem;
-            text-align: center;
+            font-size: clamp(40px, 4.4vw, 58px);
+            font-weight: 900;
+            letter-spacing: -0.055em;
+            line-height: 1.1;
         }
 
-        .history-grid .dl-info {
-            text-align: center;
+        .faq-intro p {
+            max-width: 330px;
+            margin: 20px 0 0;
+            color: var(--ink-muted);
+            font-size: 14px;
+            line-height: 1.8;
         }
 
-        .history-grid .nav-btn {
-            display: block;
-            text-align: center;
+        .faq-intro .button {
+            margin-top: 26px;
         }
 
-        .btn-empty {
-            background: transparent;
-            border: 1px dashed rgba(255, 255, 255, 0.25);
-            color: var(--text-muted);
-            box-shadow: none;
-            cursor: default;
-        }
-
-        .btn-empty:hover {
-            transform: none;
-            box-shadow: none;
-        }
-
-        /* 常见问题 */
-        .faq {
-            max-width: 800px;
-            margin: 4rem auto;
-            padding: 0 1.5rem;
-        }
-
-        .faq h2 {
-            text-align: center;
-            font-size: 1.8rem;
-            font-weight: 800;
-            margin-bottom: 2rem;
+        .faq-list {
+            border-top: 1px solid var(--line);
         }
 
         .faq-item {
-            background: var(--bg-card);
-            border: 1px solid var(--border-color);
-            border-radius: var(--radius-md);
-            padding: 1.2rem 1.5rem;
-            margin-bottom: 1rem;
+            border-bottom: 1px solid var(--line);
         }
 
-        .faq-item h4 {
-            font-size: 1.05rem;
+        .faq-item summary {
+            display: grid;
+            grid-template-columns: 48px minmax(0, 1fr) 24px;
+            align-items: center;
+            gap: 18px;
+            padding: 24px 0;
+            font-size: 17px;
+            font-weight: 900;
+            cursor: pointer;
+            list-style: none;
+        }
+
+        .faq-item summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .faq-number {
+            color: var(--mint-deep);
+            font-size: 10px;
+            font-weight: 900;
+            letter-spacing: 0.12em;
+        }
+
+        .faq-plus {
+            position: relative;
+            width: 22px;
+            height: 22px;
+            border: 1px solid var(--line);
+            border-radius: 50%;
+        }
+
+        .faq-plus::before,
+        .faq-plus::after {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 8px;
+            height: 1px;
+            background: var(--ink);
+            content: "";
+            transform: translate(-50%, -50%);
+            transition: transform 180ms ease;
+        }
+
+        .faq-plus::after {
+            transform: translate(-50%, -50%) rotate(90deg);
+        }
+
+        .faq-item[open] .faq-plus::after {
+            transform: translate(-50%, -50%) rotate(0);
+        }
+
+        .faq-answer {
+            padding: 0 50px 25px 66px;
+            color: var(--ink-muted);
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .final-cta {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 30px;
+            margin-top: 108px;
+            padding: 42px 46px;
+            border: 1px solid var(--line);
+            border-radius: 24px;
+            background:
+                radial-gradient(circle at 75% 50%, rgba(50, 230, 191, 0.19), transparent 21rem),
+                var(--surface);
+        }
+
+        .final-cta h2 {
+            margin: 0;
+            font-size: clamp(28px, 3vw, 40px);
+            font-weight: 900;
+            letter-spacing: -0.045em;
+            line-height: 1.2;
+        }
+
+        .final-cta p {
+            margin: 8px 0 0;
+            color: var(--ink-muted);
+            font-size: 13px;
+        }
+
+        .footer {
+            width: min(calc(100% - 48px), var(--container));
+            margin: 34px auto 0;
+            padding: 34px 0 48px;
+            border-top: 1px solid var(--line);
+        }
+
+        .footer-main {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 28px;
+        }
+
+        .footer .brand img {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+        }
+
+        .footer .brand-copy strong {
+            font-size: 18px;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 24px;
+            color: var(--ink-muted);
+            font-size: 12px;
             font-weight: 700;
-            margin-bottom: 0.4rem;
-            color: var(--primary);
         }
 
-        .faq-item p {
-            font-size: 0.95rem;
-            color: var(--text-sub);
+        .footer-links a:hover {
+            color: var(--ink);
         }
 
-        footer {
-            text-align: center;
-            padding: 2.5rem 1.5rem;
-            border-top: 1px solid var(--border-color);
-            color: var(--text-muted);
-            font-size: 0.85rem;
-            margin-top: 4rem;
+        .footer-bottom {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            margin-top: 28px;
+            color: #77827d;
+            font-size: 10px;
         }
 
-        @media (max-width: 600px) {
-            .hero h1 { font-size: 2.2rem; }
-            .download-item { flex-direction: column; gap: 1rem; text-align: center; }
-            .dl-info { text-align: center; }
-            .history-grid { grid-template-columns: 1fr; }
+        .footer-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .footer-status::before {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #0f9b7f;
+            box-shadow: 0 0 0 4px rgba(15, 155, 127, 0.1);
+            content: "";
+        }
+
+        .js [data-reveal] {
+            opacity: 0;
+            transform: translateY(18px);
+            transition:
+                opacity 650ms cubic-bezier(0.22, 1, 0.36, 1),
+                transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .js [data-reveal].is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media (max-width: 1120px) {
+            .hero-panel {
+                padding: 62px 52px;
+            }
+
+            .hero-grid {
+                grid-template-columns: minmax(0, 1fr) minmax(390px, 0.9fr);
+                gap: 35px;
+            }
+
+            .hero h1 {
+                font-size: clamp(48px, 5.6vw, 66px);
+            }
+
+            .preview-chip--bottom {
+                left: -10px;
+            }
+
+            .section-heading {
+                gap: 40px;
+            }
+
+            .feature-card--sync {
+                gap: 38px;
+            }
+
+            .download-panel {
+                gap: 45px;
+                padding: 58px;
+            }
+
+            .faq-layout {
+                gap: 55px;
+            }
+        }
+
+        @media (max-width: 960px) {
+            .nav-links {
+                display: none;
+            }
+
+            .nav-actions .button {
+                display: none;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .mobile-menu {
+                position: absolute;
+                top: calc(100% - 5px);
+                right: 24px;
+                left: 24px;
+                display: grid;
+                gap: 3px;
+                padding: 10px;
+                border: 1px solid var(--line);
+                border-radius: 18px;
+                background: rgba(250, 248, 242, 0.98);
+                box-shadow: 0 24px 60px rgba(13, 23, 21, 0.14);
+                opacity: 0;
+                pointer-events: none;
+                transform: translateY(-8px);
+                transition:
+                    opacity 180ms ease,
+                    transform 180ms ease;
+                visibility: hidden;
+            }
+
+            .nav.is-open .mobile-menu {
+                opacity: 1;
+                pointer-events: auto;
+                transform: translateY(0);
+                visibility: visible;
+            }
+
+            .mobile-menu a {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                padding: 13px 14px;
+                border-radius: 11px;
+                color: var(--ink-muted);
+                font-size: 14px;
+                font-weight: 800;
+            }
+
+            .mobile-menu a:hover {
+                background: var(--paper);
+                color: var(--ink);
+            }
+
+            .mobile-menu .button {
+                margin-top: 4px;
+                color: var(--ink);
+            }
+
+            .hero-panel {
+                padding: 58px 42px 50px;
+            }
+
+            .hero-grid {
+                grid-template-columns: 1fr;
+                gap: 64px;
+            }
+
+            .hero-copy {
+                max-width: 720px;
+            }
+
+            .product-stage {
+                width: min(100%, 610px);
+                margin: 0 auto;
+            }
+
+            .feature-card--slots,
+            .feature-card--filter,
+            .feature-card--browser,
+            .feature-card--network {
+                grid-column: span 6;
+            }
+
+            .feature-card {
+                min-height: 370px;
+            }
+
+            .feature-card--sync {
+                grid-column: span 12;
+            }
+
+            .workflow-panel {
+                padding: 48px;
+            }
+
+            .workflow-heading {
+                display: block;
+            }
+
+            .workflow-heading p {
+                margin-top: 18px;
+            }
+
+            .workflow-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .workflow-step {
+                display: grid;
+                min-height: 0;
+                grid-template-columns: 55px minmax(0, 1fr);
+                gap: 0 20px;
+                padding: 22px;
+            }
+
+            .workflow-step-number {
+                grid-column: 1 / -1;
+            }
+
+            .workflow-step-icon {
+                grid-row: 2 / span 2;
+                margin: 18px 0 0;
+            }
+
+            .workflow-step h3 {
+                margin-top: 18px;
+            }
+
+            .download-panel {
+                grid-template-columns: 1fr;
+            }
+
+            .download-copy {
+                max-width: 650px;
+            }
+
+            .download-card {
+                width: min(100%, 600px);
+            }
+
+            .faq-layout {
+                grid-template-columns: 1fr;
+                gap: 38px;
+            }
+
+            .faq-intro {
+                position: static;
+            }
+        }
+
+        @media (max-width: 720px) {
+            html {
+                scroll-padding-top: 88px;
+            }
+
+            .container,
+            .nav,
+            .hero-panel,
+            .metrics-wrap,
+            .section,
+            .footer {
+                width: min(calc(100% - 28px), var(--container));
+            }
+
+            .nav {
+                min-height: 72px;
+            }
+
+            .brand img {
+                width: 38px;
+                height: 38px;
+                border-radius: 11px;
+            }
+
+            .brand-copy strong {
+                font-size: 19px;
+            }
+
+            .mobile-menu {
+                right: 14px;
+                left: 14px;
+            }
+
+            .hero {
+                padding-top: 10px;
+            }
+
+            .hero-panel {
+                padding: 42px 24px 35px;
+                border-radius: 27px;
+            }
+
+            .eyebrow {
+                margin-bottom: 20px;
+            }
+
+            .hero h1 {
+                font-size: clamp(42px, 12vw, 58px);
+                letter-spacing: -0.065em;
+            }
+
+            .hero-copy > p {
+                margin-top: 22px;
+                font-size: 15px;
+                line-height: 1.75;
+            }
+
+            .hero-actions {
+                margin-top: 28px;
+            }
+
+            .hero-actions .button {
+                min-height: 48px;
+                padding-inline: 18px;
+                font-size: 13px;
+            }
+
+            .hero-meta {
+                gap: 9px 0;
+                margin-top: 26px;
+                font-size: 10px;
+            }
+
+            .hero-meta span + span::before {
+                margin: 0 10px;
+            }
+
+            .hero-grid {
+                gap: 50px;
+            }
+
+            .app-window {
+                transform: none;
+            }
+
+            .app-window-body {
+                grid-template-columns: 57px minmax(0, 1fr);
+                min-height: 360px;
+            }
+
+            .slot-rail {
+                padding-inline: 7px;
+            }
+
+            .rail-title {
+                font-size: 6px;
+            }
+
+            .slot-item,
+            .slot-add {
+                width: 34px;
+                height: 37px;
+                border-radius: 9px;
+            }
+
+            .slot-add {
+                height: 34px;
+            }
+
+            .dashboard {
+                padding: 13px 11px;
+            }
+
+            .dashboard-stats {
+                gap: 5px;
+            }
+
+            .mini-stat {
+                padding: 8px;
+            }
+
+            .order-panel {
+                padding: 10px;
+            }
+
+            .order-row {
+                grid-template-columns: 24px minmax(0, 1fr) auto;
+                gap: 6px;
+            }
+
+            .order-state {
+                display: none;
+            }
+
+            .preview-chip {
+                padding: 8px 10px;
+                font-size: 8px;
+            }
+
+            .preview-chip--top {
+                top: -16px;
+                right: 12px;
+            }
+
+            .preview-chip--bottom {
+                bottom: -14px;
+                left: 12px;
+            }
+
+            .metrics {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 0;
+                margin-top: 24px;
+                padding: 0;
+            }
+
+            .metric {
+                justify-content: flex-start;
+                padding: 20px 14px;
+            }
+
+            .metric:nth-child(3) {
+                border-left: 0;
+                border-top: 1px solid var(--line);
+            }
+
+            .metric:nth-child(4) {
+                border-top: 1px solid var(--line);
+            }
+
+            .metric strong {
+                font-size: 25px;
+            }
+
+            .metric span {
+                font-size: 11px;
+            }
+
+            .section {
+                margin-top: 88px;
+            }
+
+            .section-heading {
+                display: block;
+                margin-bottom: 30px;
+            }
+
+            .section-heading h2 {
+                font-size: clamp(36px, 10vw, 48px);
+            }
+
+            .section-heading > p {
+                margin-top: 18px;
+            }
+
+            .feature-grid {
+                gap: 12px;
+            }
+
+            .feature-card--slots,
+            .feature-card--filter,
+            .feature-card--browser,
+            .feature-card--network,
+            .feature-card--sync {
+                grid-column: 1 / -1;
+            }
+
+            .feature-card {
+                min-height: 350px;
+                padding: 25px;
+                border-radius: 22px;
+            }
+
+            .feature-card--sync {
+                display: flex;
+                min-height: 0;
+                gap: 26px;
+            }
+
+            .feature-card h3 {
+                font-size: 25px;
+            }
+
+            .feature-card--sync .rule-board {
+                width: 100%;
+            }
+
+            .feature-visual {
+                min-height: 160px;
+            }
+
+            .slot-orbit {
+                width: 290px;
+            }
+
+            .workflow-panel {
+                padding: 32px 22px;
+                border-radius: 27px;
+            }
+
+            .workflow-heading h2 {
+                font-size: 38px;
+            }
+
+            .workflow-grid {
+                gap: 10px;
+            }
+
+            .download-panel {
+                gap: 34px;
+                padding: 36px 22px;
+                border-radius: 27px;
+            }
+
+            .download-copy h2 {
+                font-size: 42px;
+            }
+
+            .download-card {
+                padding: 20px;
+                border-radius: 20px;
+            }
+
+            .file-heading {
+                gap: 12px;
+            }
+
+            .file-icon {
+                width: 48px;
+                height: 48px;
+                border-radius: 13px;
+            }
+
+            .file-title strong {
+                font-size: 15px;
+            }
+
+            .version-badge {
+                display: none;
+            }
+
+            .download-facts {
+                gap: 7px;
+            }
+
+            .download-facts strong {
+                font-size: 11px;
+            }
+
+            .history-list {
+                grid-template-columns: 1fr;
+            }
+
+            .faq-intro h2 {
+                font-size: 42px;
+            }
+
+            .faq-item summary {
+                grid-template-columns: 34px minmax(0, 1fr) 22px;
+                gap: 10px;
+                padding: 20px 0;
+                font-size: 15px;
+            }
+
+            .faq-answer {
+                padding: 0 32px 22px 44px;
+                font-size: 13px;
+            }
+
+            .final-cta {
+                display: block;
+                margin-top: 80px;
+                padding: 30px 24px;
+            }
+
+            .final-cta .button {
+                margin-top: 23px;
+            }
+
+            .footer-main,
+            .footer-bottom {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .footer-main {
+                gap: 24px;
+            }
+
+            .footer-links {
+                gap: 16px 22px;
+            }
+        }
+
+        @media (max-width: 430px) {
+            .hero-panel {
+                padding-inline: 20px;
+            }
+
+            .hero h1 {
+                font-size: 42px;
+            }
+
+            .hero-actions {
+                display: grid;
+                grid-template-columns: 1fr;
+            }
+
+            .hero-actions .button {
+                width: 100%;
+            }
+
+            .hero-meta span + span::before {
+                display: none;
+            }
+
+            .hero-meta {
+                gap: 8px 16px;
+            }
+
+            .dashboard-site strong {
+                font-size: 11px;
+            }
+
+            .run-pill {
+                font-size: 6px;
+            }
+
+            .mini-stat em {
+                display: none;
+            }
+
+            .order-name small {
+                max-width: 100px;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                white-space: nowrap;
+            }
+
+            .browser-switch {
+                gap: 6px;
+            }
+
+            .browser-option {
+                padding: 11px;
+            }
+
+            .browser-option strong {
+                font-size: 11px;
+            }
+
+            .network-row {
+                grid-template-columns: 80px minmax(0, 1fr) auto;
+                gap: 7px;
+                padding: 10px;
+            }
+
+            .network-row span {
+                font-size: 9px;
+            }
+
+            .download-copy h2 {
+                font-size: 38px;
+            }
+
+            .download-trust {
+                gap: 10px 14px;
+            }
+
+            .file-title span {
+                font-size: 9px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+
+            .js [data-reveal] {
+                opacity: 1;
+                transform: none;
+            }
         }
     </style>
 </head>
 <body>
+    <a class="skip-link" href="#main-content">跳至主要内容</a>
 
-    <!-- 顶栏 -->
-    <header>
-        <div class="nav-inner">
-            <a href="#" class="logo-area">
-                <img src="logo.png" alt="迅捷Logo">
-                <span class="logo-name">迅捷</span>
-                <span class="tag-v">最新版</span>
+    <header class="site-header" id="site-header">
+        <nav class="nav" id="main-nav" aria-label="主导航">
+            <a class="brand" href="#top" aria-label="迅捷首页">
+                <img src="logo.png" alt="" width="42" height="42">
+                <span class="brand-copy">
+                    <strong>迅捷</strong>
+                    <small>XUNJIE</small>
+                </span>
             </a>
-            <a href="#download" class="nav-btn">获取软件</a>
-        </div>
+
+            <div class="nav-links">
+                <a href="#features">核心能力</a>
+                <a href="#workflow">使用流程</a>
+                <a href="#download">客户端下载</a>
+                <a href="#faq">常见问题</a>
+            </div>
+
+            <div class="nav-actions">
+                <a class="button button--small" href="#download">
+                    获取客户端
+                    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M7 17 17 7M7 7h10v10"/>
+                    </svg>
+                </a>
+                <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="打开导航菜单">
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+
+            <div class="mobile-menu" id="mobile-menu">
+                <a href="#features">核心能力 <span>01</span></a>
+                <a href="#workflow">使用流程 <span>02</span></a>
+                <a href="#download">客户端下载 <span>03</span></a>
+                <a href="#faq">常见问题 <span>04</span></a>
+                <a class="button button--mint" href="#download">下载 Windows 客户端</a>
+            </div>
+        </nav>
     </header>
 
-    <!-- 核心介绍 Header -->
-    <section class="hero">
-        <div class="hero-badge">⚡ 快捷操作 · 多槽位管理 · 自动轮询</div>
-        <h1>迅捷 <span>代付抢单助手</span></h1>
-        <p>快速上手，无需繁琐配置。自带安全运行环境，多槽位独立登录，为您提供高效稳定的订单处理辅助。</p>
-        <a href="#download" class="cta-btn">
-            🚀 客户端下载 (Windows版)
-        </a>
-    </section>
+    <main id="main-content">
+        <section class="hero" id="top" aria-labelledby="hero-title">
+            <div class="hero-panel">
+                <div class="hero-grid">
+                    <div class="hero-copy" data-reveal>
+                        <div class="eyebrow">
+                            <span class="eyebrow-dot"></span>
+                            WINDOWS CLIENT · V3.0.6
+                        </div>
+                        <h1 id="hero-title">订单机会，<br><em>快一点</em>，<br><span>也更稳一点。</span></h1>
+                        <p>五个独立分身、金额条件与自动轮询，集中在一个清爽工作台里。少一点重复点击，多一点从容判断。</p>
+                        <div class="hero-actions">
+                            <a class="button button--mint" href="#download">
+                                下载 Windows 客户端
+                                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M12 3v12m0 0 5-5m-5 5-5-5M5 21h14"/>
+                                </svg>
+                            </a>
+                            <a class="button button--ghost-light" href="#features">
+                                看看能做什么
+                                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="m9 18 6-6-6-6"/>
+                                </svg>
+                            </a>
+                        </div>
+                        <div class="hero-meta" aria-label="系统与版本信息">
+                            <span>
+                                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M4 5h16v11H4zM8 20h8M12 16v4"/>
+                                </svg>
+                                Windows 10 / 11
+                            </span>
+                            <span>
+                                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="12" cy="8" r="3"/><path d="M5.5 20a6.5 6.5 0 0 1 13 0"/>
+                                </svg>
+                                最多 5 个独立分身
+                            </span>
+                            <span>
+                                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="m5 12 4 4L19 6"/>
+                                </svg>
+                                安装即用
+                            </span>
+                        </div>
+                    </div>
 
-    <!-- 4大完全真实的特点 -->
-    <section class="features">
-        <div class="card">
-            <div class="icon">⚡</div>
-            <h3>快捷轮询</h3>
-            <p>开启后自动轮询刷新，发现符合条件的订单快速提交锁定。</p>
-        </div>
-        <div class="card">
-            <div class="icon">👥</div>
-            <h3>多槽位管理</h3>
-            <p>提供最多 5 个独立窗口槽位，方便同时切换和管理不同账号。</p>
-        </div>
-        <div class="card">
-            <div class="icon">🎯</div>
-            <h3>价格条件筛选</h3>
-            <p>支持自定义设置最低/最高价格区间，精准过滤目标订单。</p>
-        </div>
-        <div class="card">
-            <div class="icon">🧩</div>
-            <h3>直观易上手</h3>
-            <p>界面清爽简洁，简单配置参数后即可一键开启使用。</p>
-        </div>
-    </section>
-
-    <!-- 下载专区 -->
-    <section id="download" class="download-box">
-        <h2>客户端下载</h2>
-        <p>适用于 Windows 10 及 Windows 11 电脑，下载后直接安装使用。</p>
-
-        <div class="download-item">
-            <div class="dl-info">
-                <h4>迅捷 3.0.6</h4>
-                <span>最新稳定版，下载直接安装</span>
-            </div>
-            <a href="https://github.com/wandan88/wangdan/releases/download/3/xunjie-3.0.6-setup.exe" class="nav-btn" target="_blank">点击下载</a>
-        </div>
-    </section>
-
-    <!-- 历史版本下载 -->
-    <section id="history" class="download-box">
-        <h2>历史版本下载</h2>
-        <p>旧版本安装包，仅在需要回退版本时使用。</p>
-
-        <div class="history-grid">
-            <!-- 空位 1：填入历史版本信息与下载链接 -->
-            <div class="download-item">
-                <div class="dl-info">
-                    <h4>迅捷 3.0.5</h4>
-                    
+                    <div class="product-stage" data-reveal aria-label="迅捷客户端工作台界面预览">
+                        <div class="product-glow"></div>
+                        <div class="app-window" aria-hidden="true">
+                            <div class="app-titlebar">
+                                <span class="app-titlebar-logo">XJ</span>
+                                <span class="app-titlebar-title">迅捷 · 订单工作台</span>
+                                <span class="app-titlebar-status">运行中</span>
+                                <span class="window-dots"><i></i><i></i><i></i></span>
+                            </div>
+                            <div class="app-window-body">
+                                <aside class="slot-rail">
+                                    <span class="rail-title">分身</span>
+                                    <span class="slot-item is-active is-online">01</span>
+                                    <span class="slot-item is-online">02</span>
+                                    <span class="slot-item is-online">03</span>
+                                    <span class="slot-item">04</span>
+                                    <span class="slot-item">05</span>
+                                    <span class="slot-add">+</span>
+                                </aside>
+                                <div class="dashboard">
+                                    <div class="dashboard-top">
+                                        <div class="dashboard-site">
+                                            <small>当前站点</small>
+                                            <strong>代付订单 · 采集端</strong>
+                                        </div>
+                                        <span class="run-pill">自动轮询</span>
+                                    </div>
+                                    <div class="dashboard-stats">
+                                        <div class="mini-stat">
+                                            <small>本轮订单</small>
+                                            <strong>28</strong><em>条</em>
+                                        </div>
+                                        <div class="mini-stat">
+                                            <small>条件匹配</small>
+                                            <strong>06</strong><em>条</em>
+                                        </div>
+                                        <div class="mini-stat">
+                                            <small>金额区间</small>
+                                            <strong>100</strong><em>起</em>
+                                        </div>
+                                    </div>
+                                    <div class="order-panel">
+                                        <div class="order-panel-head">
+                                            <strong>符合条件的订单</strong>
+                                            <span>实时刷新</span>
+                                        </div>
+                                        <div class="order-row">
+                                            <span class="pay-icon">银</span>
+                                            <span class="order-name">
+                                                <strong>银行卡代付订单</strong>
+                                                <small>符合金额与支付条件</small>
+                                            </span>
+                                            <strong class="order-amount">¥1,280</strong>
+                                            <span class="order-state match">已匹配</span>
+                                        </div>
+                                        <div class="order-row">
+                                            <span class="pay-icon alipay">支</span>
+                                            <span class="order-name">
+                                                <strong>支付宝代付订单</strong>
+                                                <small>正在等待提交</small>
+                                            </span>
+                                            <strong class="order-amount">¥860</strong>
+                                            <span class="order-state">待处理</span>
+                                        </div>
+                                        <div class="order-row">
+                                            <span class="pay-icon image">图</span>
+                                            <span class="order-name">
+                                                <strong>支付宝图片订单</strong>
+                                                <small>已完成条件筛选</small>
+                                            </span>
+                                            <strong class="order-amount">¥2,450</strong>
+                                            <span class="order-state match">已匹配</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="preview-chip preview-chip--top">
+                            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M4 12a8 8 0 0 1 13.7-5.7L20 8M20 12a8 8 0 0 1-13.7 5.7L4 16"/>
+                                <path d="M20 4v4h-4M4 20v-4h4"/>
+                            </svg>
+                            自动轮询
+                        </div>
+                        <div class="preview-chip preview-chip--bottom">
+                            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="m5 12 4 4L19 6"/>
+                            </svg>
+                            条件精准匹配
+                        </div>
+                    </div>
                 </div>
-                <a href="https://github.com/wandan88/wangdan/releases/download/3/xunjie-3.0.5-setup.exe" class="nav-btn btn-empty" aria-disabled="true">点击下载</a>
             </div>
 
-            <!-- 空位 2：填入历史版本信息与下载链接 -->
-            <div class="download-item">
-                <div class="dl-info">
-                    <h4>迅捷 3.0.4</h4>
-                
+            <div class="metrics-wrap">
+                <div class="metrics" data-reveal>
+                    <div class="metric">
+                        <strong>05</strong>
+                        <span>独立<br>分身槽位</span>
+                    </div>
+                    <div class="metric">
+                        <strong>2</strong>
+                        <span>浏览器<br>运行模式</span>
+                    </div>
+                    <div class="metric">
+                        <strong>3</strong>
+                        <span>网络通道<br>智能切换</span>
+                    </div>
+                    <div class="metric">
+                        <strong>1</strong>
+                        <span>套条件<br>统一管理</span>
+                    </div>
                 </div>
-                <a href="https://github.com/wandan88/wangdan/releases/download/3/xunjie-3.0.4-setup.exe" class="nav-btn btn-empty" aria-disabled="true">点击下载</a>
+            </div>
+        </section>
+
+        <section class="section" id="features" aria-labelledby="features-title">
+            <div class="section-heading" data-reveal>
+                <div>
+                    <div class="section-kicker">核心能力</div>
+                    <h2 id="features-title">把重复操作，收进一个<em>工作台</em>。</h2>
+                </div>
+                <p>不是把功能堆在一起，而是把登录、筛选、轮询和切换整理成一条清晰的工作流。</p>
+            </div>
+
+            <div class="feature-grid">
+                <article class="feature-card feature-card--slots" data-reveal>
+                    <div class="feature-index">01 / MULTI SLOT</div>
+                    <h3>五个分身，各自独立。</h3>
+                    <p>每个槽位拥有独立的登录环境，在同一个客户端里切换不同账号，不必反复关闭重开。</p>
+                    <div class="feature-visual">
+                        <div class="slot-orbit" aria-hidden="true">
+                            <div class="orbit-ring"></div>
+                            <span class="slot-bubble">01</span>
+                            <span class="slot-bubble">02</span>
+                            <span class="slot-bubble">03</span>
+                            <span class="slot-bubble">04</span>
+                            <span class="slot-bubble">05</span>
+                            <div class="orbit-core">
+                                <div>
+                                    <strong>5</strong>
+                                    <span>独立分身</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="feature-card feature-card--filter" data-reveal>
+                    <div class="feature-index">02 / SMART FILTER</div>
+                    <h3>金额条件，先替你筛。</h3>
+                    <p>设置最低与最高金额，按支付条件过滤订单，只看真正符合要求的机会。</p>
+                    <div class="feature-visual">
+                        <div class="filter-widget" aria-hidden="true">
+                            <div class="filter-row">
+                                <span>金额筛选</span>
+                                <span>已开启</span>
+                            </div>
+                            <div class="filter-values">
+                                <span>¥ 100</span>
+                                <i>—</i>
+                                <span>¥ 5,000</span>
+                            </div>
+                            <div class="range-track">
+                                <i class="range-handle"></i>
+                                <i class="range-handle"></i>
+                            </div>
+                            <div class="filter-chips">
+                                <span>银行卡</span>
+                                <span>支付宝</span>
+                                <span>支付宝图片</span>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="feature-card feature-card--browser" data-reveal>
+                    <div class="feature-index">03 / DUAL BROWSER</div>
+                    <h3>两种浏览器，自由切换。</h3>
+                    <p>内嵌迅捷浏览器与本地 Chromium 浏览器双模式，按站点选择更合适的运行方式。</p>
+                    <div class="feature-visual">
+                        <div class="browser-switch" aria-hidden="true">
+                            <div class="browser-option is-active">
+                                <span class="browser-icon">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                                        <rect x="3" y="4" width="18" height="16" rx="3"/>
+                                        <path d="M3 9h18M7 6.5h.01M10 6.5h.01"/>
+                                    </svg>
+                                </span>
+                                <strong>迅捷浏览器</strong>
+                                <small>内嵌运行</small>
+                            </div>
+                            <div class="browser-option">
+                                <span class="browser-icon">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                                        <circle cx="12" cy="12" r="9"/>
+                                        <path d="M3.5 9h17M8 4.5c2 2.4 2 12.6 0 15M16 4.5c-2 2.4-2 12.6 0 15"/>
+                                    </svg>
+                                </span>
+                                <strong>本地浏览器</strong>
+                                <small>独立窗口</small>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="feature-card feature-card--network" data-reveal>
+                    <div class="feature-index">04 / ADAPTIVE NETWORK</div>
+                    <h3>网络不稳，自动换条路。</h3>
+                    <p>不同网络通道自动协作。优先走快速请求，遇到限制时再交由浏览器通道处理。</p>
+                    <div class="network-stack" aria-label="三通道网络模式">
+                        <div class="network-row">
+                            <strong>SPEED</strong>
+                            <span>HTTP 快速直连</span>
+                            <i></i>
+                        </div>
+                        <div class="network-row">
+                            <strong>STABLE</strong>
+                            <span>浏览器请求桥接</span>
+                            <i></i>
+                        </div>
+                        <div class="network-row">
+                            <strong>INTELLIGENT</strong>
+                            <span>自动检测并切换</span>
+                            <i></i>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="feature-card feature-card--sync" data-reveal>
+                    <div class="feature-copy">
+                        <div class="feature-index">05 / SITE MEMORY</div>
+                        <h3>换站点，也不用重新配一遍。</h3>
+                        <p>抢单条件、网络模式和浏览器偏好按站点保存。再次进入同一个站点，设置仍然在你离开时的位置。</p>
+                    </div>
+                    <div class="rule-board" aria-hidden="true">
+                        <div class="rule-item">
+                            <span class="rule-site-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                                    <circle cx="12" cy="12" r="9"/>
+                                    <path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/>
+                                </svg>
+                            </span>
+                            <span>
+                                <strong>站点 A</strong>
+                                <small>金额 100–5,000 · 智能模式</small>
+                            </span>
+                            <span class="rule-state">已保存</span>
+                        </div>
+                        <div class="rule-item">
+                            <span class="rule-site-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                                    <path d="M4 6h16v12H4zM8 10h8M8 14h5"/>
+                                </svg>
+                            </span>
+                            <span>
+                                <strong>站点 B</strong>
+                                <small>金额 300–3,000 · 稳定通道</small>
+                            </span>
+                            <span class="rule-state">已保存</span>
+                        </div>
+                        <div class="rule-item">
+                            <span class="rule-site-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                                    <path d="M5 4h14v16H5zM9 8h6M9 12h6M9 16h3"/>
+                                </svg>
+                            </span>
+                            <span>
+                                <strong>站点 C</strong>
+                                <small>本地浏览器 · 自动轮询</small>
+                            </span>
+                            <span class="rule-state">已保存</span>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="section" id="workflow" aria-labelledby="workflow-title">
+            <div class="workflow-panel">
+                <div class="workflow-heading" data-reveal>
+                    <div>
+                        <div class="section-kicker">三步开始</div>
+                        <h2 id="workflow-title">从登录到轮询，<br>路径更短。</h2>
+                    </div>
+                    <p>把准备工作留给我们，把判断时间留给你。第一次使用也不需要研究复杂配置。</p>
+                </div>
+                <div class="workflow-grid">
+                    <article class="workflow-step" data-reveal>
+                        <div class="workflow-step-number">STEP 01</div>
+                        <div class="workflow-step-icon">
+                            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                                <circle cx="12" cy="12" r="9"/>
+                                <path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3>选择目标站点</h3>
+                            <p>输入需要使用的站点，由客户端识别站点类型并打开对应登录页面。</p>
+                        </div>
+                    </article>
+                    <article class="workflow-step" data-reveal>
+                        <div class="workflow-step-number">STEP 02</div>
+                        <div class="workflow-step-icon">
+                            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                                <path d="M4 7h16M7 12h10M10 17h4"/>
+                                <circle cx="8" cy="7" r="2"/>
+                                <circle cx="16" cy="12" r="2"/>
+                                <circle cx="12" cy="17" r="2"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3>设置订单条件</h3>
+                            <p>填写金额区间、支付类型和刷新参数，让工作台先替你筛掉不符合要求的订单。</p>
+                        </div>
+                    </article>
+                    <article class="workflow-step" data-reveal>
+                        <div class="workflow-step-number">STEP 03</div>
+                        <div class="workflow-step-icon">
+                            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                                <path d="M8 5v14l11-7z"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3>一键开启轮询</h3>
+                            <p>启动后自动刷新并处理符合条件的订单，运行状态和结果留在同一个界面里。</p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="download" aria-labelledby="download-title">
+            <div class="download-panel">
+                <div class="download-copy" data-reveal>
+                    <div class="section-kicker">立即下载</div>
+                    <h2 id="download-title">把下一单，<br>交给更顺手的工具。</h2>
+                    <p>面向 Windows 10 与 Windows 11。下载安装包后即可开始配置，版本更新会在这里同步。</p>
+                    <div class="download-trust">
+                        <span>
+                            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="m5 12 4 4L19 6"/>
+                            </svg>
+                            最新稳定版本
+                        </span>
+                        <span>
+                            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 3 4 6v5c0 5 3.4 8.3 8 10 4.6-1.7 8-5 8-10V6z"/>
+                            </svg>
+                            GitHub 原始下载源
+                        </span>
+                    </div>
+                </div>
+
+                <div class="download-card" data-reveal>
+                    <div class="file-heading">
+                        <div class="file-icon">
+                            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                                <path d="M4 5h16v11H4zM8 20h8M12 16v4"/>
+                            </svg>
+                        </div>
+                        <div class="file-title">
+                            <strong>迅捷 Windows 客户端</strong>
+                            <span>xunjie-3.0.6-setup.exe</span>
+                        </div>
+                        <span class="version-badge">最新版</span>
+                    </div>
+                    <div class="download-facts">
+                        <div>
+                            <small>当前版本</small>
+                            <strong>3.0.6</strong>
+                        </div>
+                        <div>
+                            <small>操作系统</small>
+                            <strong>Windows x64</strong>
+                        </div>
+                        <div>
+                            <small>安装类型</small>
+                            <strong>EXE 安装包</strong>
+                        </div>
+                    </div>
+                    <a class="button button--lime" href="https://github.com/wandan88/wangdan/releases/download/3/xunjie-3.0.6-setup.exe" target="_blank" rel="noopener noreferrer">
+                        下载最新版本
+                        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 3v12m0 0 5-5m-5 5-5-5M5 21h14"/>
+                        </svg>
+                    </a>
+                    <p class="download-source">下载将跳转至 GitHub Releases。若浏览器提示文件风险，请确认来源域名后再运行。</p>
+                </div>
+            </div>
+
+            <details class="history" data-reveal>
+                <summary>需要旧版本？查看历史安装包</summary>
+                <div class="history-list">
+                    <a class="history-link" href="https://github.com/wandan88/wangdan/releases/download/3/xunjie-3.0.5-setup.exe" target="_blank" rel="noopener noreferrer">
+                        迅捷 3.0.5 <span>下载 ↗</span>
+                    </a>
+                    <a class="history-link" href="https://github.com/wandan88/wangdan/releases/download/3/xunjie-3.0.4-setup.exe" target="_blank" rel="noopener noreferrer">
+                        迅捷 3.0.4 <span>下载 ↗</span>
+                    </a>
+                </div>
+            </details>
+        </section>
+
+        <section class="section" id="faq" aria-labelledby="faq-title">
+            <div class="faq-layout">
+                <div class="faq-intro" data-reveal>
+                    <div class="section-kicker">常见问题</div>
+                    <h2 id="faq-title">开始之前，<br>你可能想知道。</h2>
+                    <p>这里整理了几个最常见的问题。如果还有疑问，可以先下载客户端查看实际界面和设置项。</p>
+                    <a class="button button--small" href="#download">
+                        下载后体验
+                        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M7 17 17 7M7 7h10v10"/>
+                        </svg>
+                    </a>
+                </div>
+
+                <div class="faq-list" data-reveal>
+                    <details class="faq-item" open>
+                        <summary>
+                            <span class="faq-number">01</span>
+                            <span>多槽位是什么意思？</span>
+                            <span class="faq-plus" aria-hidden="true"></span>
+                        </summary>
+                        <div class="faq-answer">客户端提供最多 5 个独立分身槽位。每个槽位可以分别登录和管理不同账号，在一个程序里完成切换。</div>
+                    </details>
+                    <details class="faq-item">
+                        <summary>
+                            <span class="faq-number">02</span>
+                            <span>金额筛选应该怎么设置？</span>
+                            <span class="faq-plus" aria-hidden="true"></span>
+                        </summary>
+                        <div class="faq-answer">可以在面板中填写最低和最高金额，并配合支付类型条件使用。设置会按站点保存，再次进入同一站点时会继续沿用。</div>
+                    </details>
+                    <details class="faq-item">
+                        <summary>
+                            <span class="faq-number">03</span>
+                            <span>迅捷浏览器和本地浏览器有什么区别？</span>
+                            <span class="faq-plus" aria-hidden="true"></span>
+                        </summary>
+                        <div class="faq-answer">迅捷浏览器内嵌在客户端中，切换方便；本地浏览器会启动你电脑上的独立 Chromium 窗口，更适合部分需要独立浏览器环境的站点。两种模式可以按站点切换。</div>
+                    </details>
+                    <details class="faq-item">
+                        <summary>
+                            <span class="faq-number">04</span>
+                            <span>可以在哪些 Windows 系统上使用？</span>
+                            <span class="faq-plus" aria-hidden="true"></span>
+                        </summary>
+                        <div class="faq-answer">当前安装包面向 Windows 10 和 Windows 11 的 64 位系统。建议使用系统已更新的稳定版本，并以管理员身份完成安装。</div>
+                    </details>
+                </div>
+            </div>
+
+            <div class="final-cta" data-reveal>
+                <div>
+                    <h2>准备好了，就从一个分身开始。</h2>
+                    <p>当前稳定版本 3.0.6 · Windows 10 / 11</p>
+                </div>
+                <a class="button button--mint" href="#download">
+                    获取迅捷
+                    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M7 17 17 7M7 7h10v10"/>
+                    </svg>
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-main">
+            <a class="brand" href="#top" aria-label="返回迅捷首页">
+                <img src="logo.png" alt="" width="36" height="36">
+                <span class="brand-copy">
+                    <strong>迅捷</strong>
+                    <small>XUNJIE</small>
+                </span>
+            </a>
+            <div class="footer-links">
+                <a href="#features">核心能力</a>
+                <a href="#workflow">使用流程</a>
+                <a href="#download">下载</a>
+                <a href="#faq">常见问题</a>
             </div>
         </div>
-    </section>
-
-    <!-- 常见问题 -->
-    <section class="faq">
-        <h2>常见问题</h2>
-        <div class="faq-item">
-            <h4>问：多槽位是什么意思？</h4>
-            <p>答：软件提供 5 个独立的标签槽位，每个槽位各自独立保存登录信息，方便在单个软件中切换管理不同账号。</p>
+        <div class="footer-bottom">
+            <span>© 2026 迅捷项目组 · 自动化订单处理辅助工具</span>
+            <span class="footer-status">当前版本 3.0.6 · 运行正常</span>
         </div>
-        <div class="faq-item">
-            <h4>问：如何设置抢单筛选？</h4>
-            <p>答：在软件面板中可以直接设置金额条件与刷新间隔，保存设置后点击开启即可按照设定好的条件轮询。</p>
-        </div>
-    </section>
-
-    <!-- 页脚 -->
-    <footer>
-        <p>© 2026 迅捷 项目组 | 自动化订单处理辅助工具</p>
     </footer>
 
+    <script>
+        (() => {
+            const header = document.querySelector(".site-header");
+            const nav = document.querySelector(".nav");
+            const toggle = document.querySelector(".menu-toggle");
+            const mobileLinks = document.querySelectorAll(".mobile-menu a");
+            const revealItems = document.querySelectorAll("[data-reveal]");
+            const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+            const setHeaderState = () => {
+                header?.classList.toggle("is-scrolled", window.scrollY > 12);
+            };
+
+            const setMenuState = (open) => {
+                if (!nav || !toggle) return;
+                nav.classList.toggle("is-open", open);
+                toggle.setAttribute("aria-expanded", String(open));
+                toggle.setAttribute("aria-label", open ? "关闭导航菜单" : "打开导航菜单");
+            };
+
+            toggle?.addEventListener("click", () => {
+                setMenuState(!nav.classList.contains("is-open"));
+            });
+
+            mobileLinks.forEach((link) => {
+                link.addEventListener("click", () => setMenuState(false));
+            });
+
+            document.addEventListener("click", (event) => {
+                if (!nav || !nav.classList.contains("is-open")) return;
+                if (!nav.contains(event.target)) setMenuState(false);
+            });
+
+            document.addEventListener("keydown", (event) => {
+                if (event.key === "Escape") setMenuState(false);
+            });
+
+            window.addEventListener("scroll", setHeaderState, { passive: true });
+            setHeaderState();
+
+            if (reducedMotion || !("IntersectionObserver" in window)) {
+                revealItems.forEach((item) => item.classList.add("is-visible"));
+                return;
+            }
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    if (!entry.isIntersecting) return;
+                    entry.target.classList.add("is-visible");
+                    observer.unobserve(entry.target);
+                });
+            }, {
+                rootMargin: "0px 0px -8% 0px",
+                threshold: 0.08
+            });
+
+            revealItems.forEach((item) => observer.observe(item));
+        })();
+    </script>
 </body>
 </html>
